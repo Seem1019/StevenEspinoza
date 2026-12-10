@@ -36,7 +36,8 @@
     "restaurant": "Restaurante",
     "premium": "Marca premium",
     "saas": "SaaS y servicios",
-    "services": "Servicios profesionales"
+    "services": "Servicios profesionales",
+    "health": "Farmacia y salud"
   },
   "techniques": {
     "infiniteCatalog": "Catálogo de 240 productos sin paginación",
@@ -55,7 +56,10 @@
     "faq": "FAQ accesible con datos estructurados",
     "socialProof": "Prueba social (datos de ejemplo)",
     "darkTheme": "Tema oscuro real con los mismos tokens",
-    "editorial": "Tipografía editorial y aire generoso"
+    "editorial": "Tipografía editorial y aire generoso",
+    "rxCheckout": "Checkout con receta validada por un Q.F.",
+    "compliance": "Normativa chilena de farmacias dentro de la interfaz",
+    "a11yLarge": "Legible para todas las edades (texto grande)"
   },
   "notFound": {
     "title": "Página no encontrada",

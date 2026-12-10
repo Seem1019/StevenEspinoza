@@ -36,7 +36,8 @@
     "restaurant": "Restaurant",
     "premium": "Premium brand",
     "saas": "SaaS & services",
-    "services": "Business & professional services"
+    "services": "Business & professional services",
+    "health": "Pharmacy & health"
   },
   "techniques": {
     "infiniteCatalog": "240-product catalog, no pagination",
@@ -55,7 +56,10 @@
     "faq": "Accessible FAQ with structured data",
     "socialProof": "Social proof (sample data)",
     "darkTheme": "Real dark theme, same tokens",
-    "editorial": "Editorial typography and generous white space"
+    "editorial": "Editorial typography and generous white space",
+    "rxCheckout": "Checkout with pharmacist-checked prescriptions",
+    "compliance": "Chilean pharmacy rules built into the UI",
+    "a11yLarge": "Readable at any age (large-text mode)"
   },
   "notFound": {
     "title": "Page not found",

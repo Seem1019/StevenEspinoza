@@ -1,0 +1,619 @@
+---
+/**
+ * Matico — fictional Chilean online pharmacy. See src/demos/matico/DESIGN.md.
+ * First batch of the catalog + offers are SSR (LCP/SEO); the client derives the rest from the same deterministic
+ * catalog (catalog.ts) and the names in the page payload, so there is no catalog fetch at all.
+ * URL state: ?p (product) · ?cart&step (cart + checkout) · ?filters · ?receta · ?norma=<topic> · ?qf
+ * Filter values: ?cat ?cond ?bio ?q ?sort ?max (setParams, no history).
+ */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import DemoBar from '../../../../components/site/DemoBar.astro';
+import Card from '../../../../demos/matico/Card.astro';
+import { useT, langPaths, localePath, baseUrl, type Lang } from '../../../../i18n';
+import { tuples, decode, offers, locale, BATCH, FREE_SHIP, CAT_SLUGS, COND_SLUGS, PACKS, type Vocab } from '../../../../demos/matico/catalog';
+import { money } from '../../../../demos/matico/format';
+import '../../../../demos/matico/matico.css';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang, 'matico');
+const loc = locale(lang);
+const vocab: Vocab = { items: t.raw('items'), makers: t.raw('makers') };
+const all = tuples().map((x) => decode(x, vocab));
+const first = all.slice(0, BATCH);
+const offerList = offers(all);
+const sprite = baseUrl('demos/matico/sprite.svg');
+const cats = t.raw<string[]>('cats');
+const sorts = t.raw<Record<string, string>>('catalog.sorts');
+const lawItems = t.raw<{ id: string; title: string; text: string }[]>('law.items');
+type Topic = { tab: string; title: string; law: string[]; store: string[]; refs: string[] };
+const topics = t.raw<Record<string, Topic>>('norma.topics');
+const faqs = t.raw<{ q: string; a: string }[]>('faq.items');
+const trackLines = t.raw<{ n: string; d: string; tag: string; price: number }[]>('tracker.lines');
+const steps = t.raw<string[]>('cart.steps');
+const comunas = t.raw<string[]>('checkout.comunas');
+const windows = t.raw<string[]>('checkout.windows');
+const stores = t.raw<string[]>('checkout.stores');
+const methods = t.raw<Record<string, string>>('checkout.methods');
+const qfTopics = t.raw<string[]>('qf.topics');
+
+const payload = {
+  lang, loc, sprite, batch: BATCH, free: FREE_SHIP, vocab, packs: PACKS,
+  s: {
+    header: t.raw('header'), cats, conds: t.raw('conds'), units: t.raw('units'), card: t.raw('card'), catalog: t.raw('catalog'),
+    filters: t.raw('filters'), product: t.raw('product'), rx: t.raw('rx'), cart: t.raw('cart'), checkout: t.raw('checkout'),
+    qf: t.raw('qf'), toast: t.raw('toast'), offers: t.raw('offers'),
+  },
+};
+
+const icon = {
+  search: '<path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  cart: '<path d="M3 4.5h2.2l2.3 10.5h10.6L20.5 7.5H6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/>',
+  rx: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4M12 17.5v-6.5M9.4 13.4 12 10.8l2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  back: '<path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  chat: '<path d="M4.5 5h15a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H10l-5 4v-4h-.5a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5zM8.5 9.5h7M8.5 12.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+  text: '<path d="M3.5 18 8 6l4.5 12M5.2 14h5.6M16.5 9v7M13 12.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrow: '<path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const lawIcon: Record<string, string> = {
+  receta: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4M9 14.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  bioeq: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 8.1l5.4 7.8" stroke="currentColor" stroke-width="1.8"/>',
+  precios: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8-9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.6" fill="currentColor"/>',
+  despacho: '<path d="M2.5 6.5h11v10h-11zM13.5 10h4.2l3 3.2v3.3h-7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  datos: '<path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.1-7.5 9.6-4.4-1.5-7.5-5.2-7.5-9.6V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  consumidor: '<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+};
+const logo = '<rect width="32" height="32" rx="8" fill="#132B42"/><path d="M8.5 23.5c0-8.4 5.4-14.4 15-15.2 0 9.6-5.6 15.2-15 15.2z" fill="#E58A55"/><path d="M9.5 22.5 19.5 12.5" stroke="#132B42" stroke-width="1.7" stroke-linecap="round"/>';
+---
+
+<BaseLayout lang={lang} title={t('meta.title')} description={t('meta.description')} fonts={['--font-matico']} preload={[{ cssVariable: '--font-matico', weight: 700 }]} bodyClass="matico" themeColor="#132B42">
+  <DemoBar lang={lang} />
+
+  <div class="mt-strip" role="region" aria-label={t('strip.label')}>
+    <div class="mt-wrap mt-strip__in">
+      <p class="mt-strip__txt">
+        <span>{t('strip.auth')}</span>
+        <span class="mt-strip__more">{t('strip.dt')}</span>
+        <span class="mt-strip__more">{t('strip.hours')}</span>
+      </p>
+      <div class="mt-strip__actions">
+        <button type="button" class="mt-strip__btn" data-norma-open="receta">{t('strip.how')}</button>
+        <button type="button" class="mt-strip__btn" data-large aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={icon.text} />{t('strip.large')}</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="mt-header">
+    <div class="mt-wrap mt-header__in">
+      <a class="mt-logo" href={localePath(lang, 'demos/matico/')} aria-label={t('header.home')}>
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" set:html={logo} />
+        <span class="mt-logo__word" aria-hidden="true">matico <small>{t('header.word')}</small></span>
+      </a>
+      <form class="mt-search" role="search" data-search>
+        <label class="sr-only" for="mt-q">{t('header.searchLabel')}</label>
+        <input id="mt-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder={t('header.searchPlaceholder')} />
+        <button type="submit" aria-label={t('header.searchSubmit')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.search} /></button>
+      </form>
+      <div class="mt-header__actions">
+        <button type="button" class="mt-hbtn mt-hbtn--rx" data-open-rx aria-label={t('header.rx')}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.rx} /><span>{t('header.rx')}</span>
+        </button>
+        <button type="button" class="mt-hbtn mt-hbtn--cart" data-open-cart aria-label={t('header.cart')} aria-describedby="mt-cart-live">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.cart} />
+          <span class="mt-hbtn__label" aria-hidden="true">{t('header.cart')}</span>
+          <span class="mt-hbtn__count" data-cart-count data-n="0" aria-hidden="true">0</span>
+        </button>
+        <span id="mt-cart-live" class="sr-only" aria-live="polite" data-cart-live>{t('header.cartCount', { n: 0 })}</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mt-cats" aria-label={t('header.catsLabel')}>
+    <div class="mt-wrap"><ul class="mt-cats__list" role="list">
+      {cats.map((c, i) => <li><button type="button" class="mt-cats__btn" data-cat-jump={CAT_SLUGS[i]}>{c}</button></li>)}
+    </ul></div>
+  </nav>
+
+  <main id="main">
+    <section class="mt-hero" aria-labelledby="mt-hero-title">
+      <div class="mt-wrap mt-hero__in">
+        <div class="mt-hero__copy">
+          <p class="mt-eyebrow">{t('hero.eyebrow')}</p>
+          <h1 id="mt-hero-title" class="mt-hero__title">{t('hero.title')}</h1>
+          <p class="mt-hero__sub">{t('hero.sub')}</p>
+          <div class="mt-hero__ctas">
+            <button type="button" class="mt-btn mt-btn--primary mt-btn--xl" data-open-rx>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.rx} />{t('hero.ctaRx')}
+            </button>
+            <button type="button" class="mt-btn mt-btn--ghost mt-btn--xl" data-scroll-catalog>{t('hero.ctaShop')}</button>
+          </div>
+          <ul class="mt-hero__trust" role="list">
+            {t.raw<string[]>('hero.trust').map((s) => <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icon.check} />{s}</li>)}
+          </ul>
+        </div>
+
+        <figure class="mt-track" aria-label={t('tracker.label')}>
+          <div class="mt-track__head"><strong>{t('tracker.order')}</strong><span class="mt-sample">{t('tracker.sample')}</span></div>
+          <ol class="mt-track__steps" role="list">
+            {t.raw<string[]>('tracker.steps').map((s, i) => (
+              <li class={i < 2 ? 'is-done' : 'is-now'} style={`--i:${i}`}><span class="mt-track__dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" set:html={icon.check} /></span>{s}</li>
+            ))}
+          </ol>
+          <div class="mt-track__map" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+              <path d="M0 30h400M0 84h400M70 0v120M190 0v120M310 0v120" stroke="#D5DEE6" stroke-width="10" fill="none" />
+              <path d="M30 84h160V30h120v54h60" stroke="#B4501F" stroke-width="3" stroke-dasharray="7 6" fill="none" stroke-linecap="round" />
+              <circle cx="370" cy="84" r="9" fill="#132B42" /><circle cx="370" cy="84" r="3.5" fill="#fff" />
+            </svg>
+            <span class="mt-track__courier"></span>
+            <span class="mt-track__eta">{t('tracker.courier')}</span>
+          </div>
+          <ul class="mt-track__lines" role="list">
+            {trackLines.map((l, i) => (
+              <li>
+                <span class="mt-track__art" style={`--pk:${PACKS[i ? 5 : 0][0]};--pk2:${PACKS[i ? 5 : 0][1]}`}><svg viewBox="0 0 64 64" aria-hidden="true"><use href={`${sprite}#${i ? 'tube' : 'box'}`} /></svg></span>
+                <span class="mt-track__txt"><strong>{l.n}</strong><small>{l.d}</small></span>
+                {l.tag && <span class="mt-tag mt-tag--bio">{l.tag}</span>}
+                <span class="mt-track__price">{money(l.price, loc)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-track__save">{t('tracker.saving')}</p>
+          <figcaption class="mt-track__foot"><strong>{t('tracker.eta')}</strong><span>{t('tracker.sealed')}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="mt-law" aria-labelledby="mt-law-title">
+      <div class="mt-wrap">
+        <div class="mt-head">
+          <h2 id="mt-law-title">{t('law.title')}</h2>
+          <p>{t('law.sub')}</p>
+        </div>
+        <ul class="mt-law__grid" role="list">
+          {lawItems.map((it) => (
+            <li class="mt-law__item">
+              <button type="button" class="mt-law__card" data-norma-open={it.id}>
+                <span class="mt-law__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" set:html={lawIcon[it.id]} /></span>
+                <strong>{it.title}</strong>
+                <span class="mt-law__text">{it.text}</span>
+                <span class="mt-law__more">{t('law.open')}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={icon.arrow} /></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-offers" aria-labelledby="mt-offers-title">
+      <div class="mt-wrap">
+        <div class="mt-head mt-head--row">
+          <h2 id="mt-offers-title">{t('offers.title')}</h2>
+          <p class="mt-note">{t('offers.note')}</p>
+        </div>
+        <ul class="mt-offers__row" role="list">
+          {offerList.map((p) => <Card p={p} lang={lang} loc={loc} sprite={sprite} />)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-catalog" id="productos" aria-labelledby="mt-cat-title" data-catalog>
+      <div class="mt-wrap">
+        <div class="mt-head mt-head--row">
+          <h2 id="mt-cat-title">{t('catalog.title')}</h2>
+          <p class="mt-note"><span aria-live="polite" data-count>{t('catalog.results', { n: all.length })}</span> · {t('catalog.sample')}</p>
+        </div>
+        <div class="mt-toolbar">
+          <div class="mt-chips" role="group" aria-label={t('catalog.chipsLabel')} data-chips>
+            <button type="button" class="mt-chip" data-cat="" aria-pressed="true">{t('catalog.all')}</button>
+            {cats.map((c, i) => <button type="button" class="mt-chip" data-cat={CAT_SLUGS[i]} aria-pressed="false">{c}</button>)}
+          </div>
+          <div class="mt-toolbar__right">
+            <label class="mt-select">
+              <span class="sr-only">{t('catalog.sort')}</span>
+              <select data-sort>{Object.entries(sorts).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+            </label>
+            <button type="button" class="mt-btn mt-btn--dark mt-filterbtn" data-open-filters>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icon.filter} />
+              {t('catalog.filters')}<span class="mt-filterbtn__n" data-filter-n hidden>0</span>
+            </button>
+          </div>
+        </div>
+        <p class="mt-searching" data-searching hidden></p>
+        <ul class="mt-grid" role="list" data-grid>
+          {first.map((p) => <Card p={p} lang={lang} loc={loc} sprite={sprite} />)}
+        </ul>
+        <div class="mt-empty" data-empty hidden>
+          <p>{t('catalog.empty')}</p>
+          <button type="button" class="mt-btn mt-btn--ghost" data-clear>{t('catalog.clear')}</button>
+        </div>
+        <div class="mt-sentinel" data-sentinel aria-hidden="true"></div>
+        <p class="mt-end" data-end hidden>{t('catalog.end')}</p>
+      </div>
+    </section>
+
+    <section class="mt-pharm" aria-labelledby="mt-pharm-title">
+      <div class="mt-wrap mt-pharm__in">
+        <div>
+          <h2 id="mt-pharm-title">{t('pharm.title')}</h2>
+          <p>{t('pharm.text')}</p>
+          <button type="button" class="mt-btn mt-btn--primary mt-btn--xl" data-open-qf>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.chat} />{t('pharm.cta')}
+          </button>
+        </div>
+        <ul class="mt-pharm__points" role="list">
+          {t.raw<string[]>('pharm.points').map((s) => <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icon.check} />{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-faq" aria-labelledby="mt-faq-title">
+      <div class="mt-wrap mt-faq__in">
+        <h2 id="mt-faq-title">{t('faq.title')}</h2>
+        <div class="mt-faq__list">
+          {faqs.map((f) => (
+            <details class="mt-qa">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-final" aria-labelledby="mt-final-title">
+      <div class="mt-wrap mt-final__in">
+        <h2 id="mt-final-title">{t('final.title')}</h2>
+        <p>{t('final.text')}</p>
+        <button type="button" class="mt-btn mt-btn--primary mt-btn--xl" data-open-contact>{t('final.cta')}</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-footer" aria-label={t('footer.label')}>
+    <div class="mt-wrap mt-footer__in">
+      <div class="mt-footer__brand">
+        <span class="mt-logo mt-logo--foot" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" set:html={logo} /><span class="mt-logo__word">matico<small>{t('header.word')}</small></span></span>
+        <p class="mt-footer__notice">{t('footer.notice')}</p>
+      </div>
+      <div>
+        <h2 class="mt-footer__h">{t('footer.legalTitle')}</h2>
+        <ul role="list">{t.raw<string[]>('footer.legal').map((s) => <li>{s}</li>)}</ul>
+        <p class="mt-footer__fake">{t('footer.fictional')}</p>
+      </div>
+      <div>
+        <h2 class="mt-footer__h">{t('footer.helpTitle')}</h2>
+        <ul role="list">
+          {Object.entries(t.raw<Record<string, string>>('footer.help')).map(([k, v]) => <li><button type="button" class="mt-flink" data-norma-open={k}>{v}</button></li>)}
+          <li><a class="mt-flink" href={baseUrl(`${lang}/demos/matico/precios.csv`)} download="matico-precios.csv" data-astro-reload>{t('footer.prices')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mt-footer__h">{t('footer.hoursTitle')}</h2>
+        <ul role="list">{t.raw<string[]>('footer.hours').map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+    <p class="mt-wrap mt-footer__made">{t('footer.made')}</p>
+  </footer>
+
+  <!-- Product detail (?p=<id>) -->
+  <dialog class="mt-dlg mt-pd" id="mt-pd" aria-labelledby="mt-pd-name">
+    <div class="mt-pd__in">
+      <button type="button" class="mt-x" data-close aria-label={t('product.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      <div class="mt-pd__art" data-pd-art>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use data-pd-icon href={`${sprite}#box`} /></svg>
+        <span class="mt-tag mt-tag--off mt-pd__off" data-pd-off hidden></span>
+      </div>
+      <div class="mt-pd__info">
+        <div class="mc__tags" data-pd-tags></div>
+        <h2 id="mt-pd-name" class="mt-pd__name" data-pd-name>&nbsp;</h2>
+        <p class="mt-pd__pres" data-pd-pres></p>
+        <p class="mt-pd__price"><strong data-pd-price></strong> <s data-pd-orig hidden></s> <small>{t('product.iva')}</small></p>
+        <p class="mt-pd__unit" data-pd-unit></p>
+        <div class="mt-pd__cond" data-pd-cond>
+          <p data-pd-cond-text></p>
+        </div>
+        <div class="mt-pd__buy" data-pd-buy>
+          <div class="mt-step" role="group" aria-label={t('product.qty')}>
+            <button type="button" data-pd-dec aria-label={t('product.less')}>−</button>
+            <output data-pd-qty aria-live="polite">1</output>
+            <button type="button" data-pd-inc aria-label={t('product.more')}>+</button>
+          </div>
+          <button type="button" class="mt-btn mt-btn--primary mt-btn--xl mt-pd__add" data-pd-add><span>{t('product.add')}</span></button>
+        </div>
+        <p class="mt-pd__done" data-pd-done hidden>
+          <span>{t('product.added')}</span>
+          <button type="button" class="mt-btn mt-btn--dark" data-pd-gocart>{t('product.goCart')}</button>
+        </p>
+        <p class="mt-pd__cold" data-pd-cold hidden>{t('product.cold')}</p>
+        <div class="mt-pd__alts" data-pd-alts hidden>
+          <h3>{t('product.alts')}</h3>
+          <ul role="list" data-pd-alt-list></ul>
+          <p class="mt-note">{t('product.altsNote')}</p>
+        </div>
+        <dl class="mt-pd__facts">
+          <div><dt>{t('product.dci')}</dt><dd data-pd-dci></dd></div>
+          <div><dt data-pd-maker-label>{t('product.maker')}</dt><dd data-pd-maker></dd></div>
+          <div data-pd-reg-row><dt>{t('product.reg')}</dt><dd data-pd-reg></dd></div>
+        </dl>
+        <details class="mt-qa mt-qa--sm" data-pd-leaflet>
+          <summary>{t('product.leaflet')}</summary>
+          <p>{t('product.leafletText')}</p>
+        </details>
+        <p class="mt-note" data-pd-sample>{t('product.sampleCond')}</p>
+        <button type="button" class="mt-link" data-open-qf>{t('product.askQf')}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Upload prescription (?receta=1) -->
+  <dialog class="mt-dlg mt-rx" id="mt-rx" aria-labelledby="mt-rx-title">
+    <div class="mt-rx__in">
+      <header class="mt-dlg__head">
+        <h2 id="mt-rx-title">{t('rx.title')}</h2>
+        <button type="button" class="mt-x" data-close aria-label={t('rx.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      </header>
+      <form class="mt-form" data-rx-form novalidate>
+        <p class="mt-dlg__sub">{t('rx.sub')}</p>
+        <fieldset class="mt-fset">
+          <legend>{t('rx.modeLabel')}</legend>
+          <div class="mt-choices">
+            <label class="mt-choice"><input type="radio" name="mode" value="e" checked /><span><strong>{t('rx.electronic')}</strong><small>{t('rx.electronicHint')}</small></span></label>
+            <label class="mt-choice"><input type="radio" name="mode" value="p" /><span><strong>{t('rx.paper')}</strong><small>{t('rx.paperHint')}</small></span></label>
+          </div>
+        </fieldset>
+        <div class="mt-rx__fields" data-rx-mode="e">
+          <label class="mt-field"><span>{t('rx.folio')} <small>{t('rx.folioHint')}</small></span><input name="folio" inputmode="numeric" autocomplete="off" maxlength="12" /><em class="mt-err" data-err="folio" hidden>{t('rx.errors.folio')}</em></label>
+          <label class="mt-field"><span>{t('rx.rut')}</span><input name="rut" inputmode="text" autocomplete="off" maxlength="12" data-rut placeholder="12.345.678-5" /><em class="mt-err" data-err="rut" hidden>{t('rx.errors.rut')}</em></label>
+        </div>
+        <div class="mt-rx__fields" data-rx-mode="p" hidden>
+          <label class="mt-field mt-field--file"><span>{t('rx.file')}</span><input name="file" type="file" accept="image/*,application/pdf" /><small>{t('rx.fileNote')}</small><em class="mt-err" data-err="file" hidden>{t('rx.errors.file')}</em></label>
+        </div>
+        <label class="mt-check"><input type="checkbox" name="consent" /><span>{t('rx.consent')}</span></label>
+        <em class="mt-err" data-err="consent" hidden>{t('rx.errors.consent')}</em>
+        <button type="submit" class="mt-btn mt-btn--primary mt-btn--xl mt-btn--block">{t('rx.send')}</button>
+        <p class="mt-note">{t('rx.retained')}</p>
+      </form>
+      <div class="mt-rx__wait" data-rx-wait hidden aria-live="polite">
+        <span class="mt-spin" aria-hidden="true"></span>
+        <p>{t('rx.validating')}</p>
+      </div>
+      <div class="mt-rx__ok" data-rx-ok hidden>
+        <p class="mt-rx__badge"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icon.check} />{t('rx.validated')} <span class="mt-sample">{t('rx.simulated')}</span></p>
+        <p>{t('rx.validatedText')}</p>
+        <ul class="mt-rx__list" role="list" data-rx-list></ul>
+        <button type="button" class="mt-btn mt-btn--primary mt-btn--xl mt-btn--block" data-rx-add>{t('rx.addAll')}</button>
+        <button type="button" class="mt-btn mt-btn--dark mt-btn--xl mt-btn--block" data-rx-gocart hidden>{t('rx.goCart')}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cart + checkout (?cart=1&step=rx|ship|data|done) -->
+  <dialog class="mt-dlg mt-drawer" id="mt-cart" aria-labelledby="mt-cart-title">
+    <div class="mt-drawer__in">
+      <header class="mt-dlg__head">
+        <button type="button" class="mt-x" data-co-back aria-label={t('cart.back')} hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.back} /></button>
+        <h2 id="mt-cart-title" data-cart-title>{t('cart.title')}</h2>
+        <button type="button" class="mt-x" data-close aria-label={t('cart.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      </header>
+      <ol class="mt-steps" role="list" aria-label={t('cart.stepsLabel')} data-steps>{steps.map((s, i) => <li data-i={i}><span>{s}</span></li>)}</ol>
+
+      <div class="mt-view" data-view="cart">
+        <p class="mt-ship" data-ship-progress><span data-ship-text></span><span class="mt-ship__bar" aria-hidden="true"><span data-ship-bar></span></span></p>
+        <ul class="mt-lines" role="list" data-lines></ul>
+        <div class="mt-cart-empty" data-cart-empty hidden>
+          <p>{t('cart.empty')}</p>
+          <button type="button" class="mt-btn mt-btn--ghost" data-cart-explore>{t('cart.emptyCta')}</button>
+        </div>
+      </div>
+
+      <div class="mt-view" data-view="rx" hidden>
+        <h3 class="mt-view__h">{t('checkout.rxTitle')}</h3>
+        <p class="mt-dlg__sub">{t('checkout.rxSub')}</p>
+        <ul class="mt-rxlines" role="list" data-rx-lines></ul>
+        <div class="mt-rxbox" data-rx-box>
+          <p data-rx-status></p>
+          <button type="button" class="mt-btn mt-btn--ghost" data-open-rx data-rx-attach>{t('checkout.rxAdd')}</button>
+        </div>
+        <p class="mt-warn" data-rx-retained hidden>{t('checkout.rxRetained')}</p>
+        <label class="mt-check"><input type="checkbox" data-rx-declare /><span>{t('checkout.rxDeclare')}</span></label>
+      </div>
+
+      <div class="mt-view" data-view="ship" hidden>
+        <h3 class="mt-view__h">{t('checkout.shipTitle')}</h3>
+        <div class="mt-choices" role="radiogroup" aria-label={t('checkout.shipTitle')}>
+          <button type="button" role="radio" class="mt-choice mt-choice--btn" data-mode="home" aria-checked="true"><span><strong>{t('checkout.home')}</strong><small data-home-hint>{t('checkout.homeHint')}</small></span></button>
+          <button type="button" role="radio" class="mt-choice mt-choice--btn" data-mode="pickup" aria-checked="false"><span><strong>{t('checkout.pickup')}</strong><small>{t('checkout.pickupHint')}</small></span></button>
+        </div>
+        <p class="mt-warn" data-cold-warn hidden>{t('checkout.cold')}</p>
+        <div data-home-fields>
+          <label class="mt-field"><span>{t('checkout.comuna')}</span>
+            <select data-comuna>{comunas.map((c, i) => <option value={i}>{c}</option>)}</select>
+          </label>
+          <fieldset class="mt-fset">
+            <legend>{t('checkout.window')}</legend>
+            <div class="mt-choices mt-choices--col" role="radiogroup" aria-label={t('checkout.window')} data-windows>
+              {windows.map((w, i) => <button type="button" role="radio" class="mt-choice mt-choice--btn mt-choice--slim" data-win={i} aria-checked={i === 0 ? 'true' : 'false'}><span><strong>{w}</strong></span></button>)}
+              <p class="mt-choice mt-choice--slim mt-choice--static" data-region-window hidden><span><strong>{t('checkout.regionWindow')}</strong></span></p>
+            </div>
+          </fieldset>
+        </div>
+        <div data-pickup-fields hidden>
+          <fieldset class="mt-fset">
+            <legend>{t('checkout.store')}</legend>
+            <div class="mt-choices mt-choices--col" role="radiogroup" aria-label={t('checkout.store')}>
+              {stores.map((s, i) => <button type="button" role="radio" class="mt-choice mt-choice--btn mt-choice--slim" data-store={i} aria-checked={i === 0 ? 'true' : 'false'}><span><strong>{s}</strong></span></button>)}
+            </div>
+          </fieldset>
+        </div>
+        <p class="mt-err" data-cold-blocked hidden>{t('checkout.coldBlocked')}</p>
+      </div>
+
+      <div class="mt-view" data-view="data" hidden>
+        <form class="mt-form" data-co-form novalidate>
+          <h3 class="mt-view__h">{t('checkout.dataTitle')}</h3>
+          <label class="mt-field"><span>{t('checkout.name')}</span><input name="name" autocomplete="name" /><em class="mt-err" data-err="name" hidden>{t('checkout.errors.name')}</em></label>
+          <label class="mt-field"><span>{t('checkout.rut')} <small>{t('checkout.rutHint')}</small></span><input name="rut" autocomplete="off" maxlength="12" data-rut placeholder="12.345.678-5" /><em class="mt-err" data-err="rut" hidden>{t('checkout.errors.rut')}</em></label>
+          <div class="mt-field-row">
+            <label class="mt-field"><span>{t('checkout.email')}</span><input name="email" type="email" autocomplete="email" /><em class="mt-err" data-err="email" hidden>{t('checkout.errors.email')}</em></label>
+            <label class="mt-field"><span>{t('checkout.phone')}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="9 1234 5678" /><em class="mt-err" data-err="phone" hidden>{t('checkout.errors.phone')}</em></label>
+          </div>
+          <label class="mt-field" data-address-field><span>{t('checkout.address')}</span><input name="address" autocomplete="street-address" /><em class="mt-err" data-err="address" hidden>{t('checkout.errors.address')}</em></label>
+          <fieldset class="mt-fset">
+            <legend>{t('checkout.payTitle')}</legend>
+            <div class="mt-choices">
+              {Object.entries(methods).map(([k, v], i) => <label class="mt-choice"><input type="radio" name="pay" value={k} checked={i === 0} /><span><strong>{v}</strong></span></label>)}
+            </div>
+          </fieldset>
+          <label class="mt-check"><input type="checkbox" name="terms" /><span>{t('checkout.terms')} <button type="button" class="mt-link" data-norma-open="consumidor">{t('checkout.readTerms')}</button></span></label>
+          <em class="mt-err" data-err="terms" hidden>{t('checkout.errors.terms')}</em>
+          <label class="mt-check" data-health-row><input type="checkbox" name="health" /><span>{t('checkout.health')}</span></label>
+          <em class="mt-err" data-err="health" hidden>{t('checkout.errors.health')}</em>
+          <label class="mt-check"><input type="checkbox" name="marketing" /><span>{t('checkout.marketing')}</span></label>
+          <div class="mt-summary">
+            <h3 class="mt-view__h">{t('checkout.summary')}</h3>
+            <p data-sum-eta></p>
+          </div>
+          <p class="mt-note">{t('checkout.note')}</p>
+        </form>
+      </div>
+
+      <div class="mt-view mt-done" data-view="done" hidden>
+        <p class="mt-done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" set:html={icon.check} /></p>
+        <h3 class="mt-done__h">{t('checkout.doneTitle')}</h3>
+        <p class="mt-done__id" data-order-id></p>
+        <ol class="mt-done__steps" role="list" data-done-steps></ol>
+        <p data-done-mail></p>
+        <p class="mt-warn" data-done-retained hidden>{t('checkout.doneRetained')}</p>
+        <p class="mt-note">{t('checkout.doneRetracto')}</p>
+        <button type="button" class="mt-btn mt-btn--primary mt-btn--xl mt-btn--block" data-done-close>{t('checkout.doneCta')}</button>
+      </div>
+
+      <footer class="mt-drawer__foot" data-totals>
+        <dl class="mt-totals">
+          <div><dt>{t('cart.subtotal')}</dt><dd data-sub></dd></div>
+          <div data-save-row><dt>{t('cart.savings')}</dt><dd data-save></dd></div>
+          <div><dt>{t('cart.shipping')}</dt><dd data-shipcost></dd></div>
+          <div class="mt-totals__total"><dt>{t('cart.total')}</dt><dd data-total></dd></div>
+        </dl>
+        <p class="mt-totals__iva" data-iva></p>
+        <p class="mt-err" data-co-msg hidden></p>
+        <button type="button" class="mt-btn mt-btn--primary mt-btn--xl mt-btn--block" data-co-next>{t('cart.continue')}</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Filters (?filters=1); values in ?cat ?cond ?bio ?max ?sort -->
+  <dialog class="mt-dlg mt-drawer mt-drawer--filters" id="mt-filters" aria-labelledby="mt-filters-title">
+    <div class="mt-drawer__in">
+      <header class="mt-dlg__head">
+        <h2 id="mt-filters-title">{t('filters.title')}</h2>
+        <button type="button" class="mt-x" data-close aria-label={t('filters.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      </header>
+      <div class="mt-fbody">
+        <fieldset class="mt-fset">
+          <legend>{t('filters.category')}</legend>
+          <div class="mt-opts">
+            <button type="button" class="mt-chip" data-cat="" aria-pressed="true">{t('catalog.all')}</button>
+            {cats.map((c, i) => <button type="button" class="mt-chip" data-cat={CAT_SLUGS[i]} aria-pressed="false">{c}</button>)}
+          </div>
+        </fieldset>
+        <fieldset class="mt-fset">
+          <legend>{t('filters.cond')}</legend>
+          <div class="mt-opts">
+            <button type="button" class="mt-chip" data-cond="" aria-pressed="true">{t('filters.condAny')}</button>
+            {COND_SLUGS.slice(1).map((c) => <button type="button" class="mt-chip" data-cond={c} aria-pressed="false">{t(`conds.${c}`)}</button>)}
+            <button type="button" class="mt-chip" data-cond="none" aria-pressed="false">{t('filters.condNone')}</button>
+          </div>
+        </fieldset>
+        <label class="mt-check mt-check--switch"><input type="checkbox" data-bio /><span>{t('filters.bioeq')}</span></label>
+        <fieldset class="mt-fset">
+          <legend>{t('filters.price')}</legend>
+          <label class="mt-range">
+            <span class="sr-only">{t('filters.price')}</span>
+            <input type="range" min="2000" max="40000" step="1000" value="40000" data-f-max />
+          </label>
+          <output class="mt-range__out" data-f-max-out>{t('filters.priceAny')}</output>
+        </fieldset>
+        <fieldset class="mt-fset">
+          <legend>{t('catalog.sort')}</legend>
+          <div class="mt-opts">
+            {Object.entries(sorts).map(([k, v]) => <button type="button" class="mt-chip" data-sortv={k} aria-pressed={k === 'rel' ? 'true' : 'false'}>{v}</button>)}
+          </div>
+        </fieldset>
+      </div>
+      <footer class="mt-drawer__foot mt-drawer__foot--row">
+        <button type="button" class="mt-btn mt-btn--ghost" data-clear>{t('filters.clear')}</button>
+        <button type="button" class="mt-btn mt-btn--primary mt-btn--xl" data-f-apply>{t('filters.apply', { n: all.length })}</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- How we comply (?norma=<topic>) -->
+  <dialog class="mt-dlg mt-norma" id="mt-norma" aria-labelledby="mt-norma-title">
+    <div class="mt-norma__in">
+      <header class="mt-dlg__head">
+        <h2 id="mt-norma-title">{t('norma.title')}</h2>
+        <button type="button" class="mt-x" data-close aria-label={t('norma.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      </header>
+      <div class="mt-tabs" role="tablist" aria-label={t('norma.tabsLabel')}>
+        {Object.entries(topics).map(([k, v], i) => (
+          <button type="button" role="tab" class="mt-tab" id={`mt-tab-${k}`} aria-controls={`mt-panel-${k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={k}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={lawIcon[k]} />{v.tab}
+          </button>
+        ))}
+      </div>
+      {Object.entries(topics).map(([k, v], i) => (
+        <section class="mt-panel" role="tabpanel" id={`mt-panel-${k}`} aria-labelledby={`mt-tab-${k}`} hidden={i !== 0} data-panel={k} tabindex="0">
+          <h3 class="mt-panel__title">{v.title}</h3>
+          <div class="mt-panel__cols">
+            <div class="mt-panel__law">
+              <h4>{t('norma.lawLabel')}</h4>
+              <ul role="list">{v.law.map((s) => <li>{s}</li>)}</ul>
+            </div>
+            <div class="mt-panel__store">
+              <h4>{t('norma.storeLabel')}</h4>
+              <ul role="list">{v.store.map((s) => <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={icon.check} />{s}</li>)}</ul>
+            </div>
+          </div>
+          <p class="mt-panel__refs"><strong>{t('norma.refsLabel')}:</strong> {v.refs.join(' · ')}</p>
+        </section>
+      ))}
+      <p class="mt-note mt-norma__disc">{t('norma.disclaimer')}</p>
+    </div>
+  </dialog>
+
+  <!-- Pharmacist consultation (?qf=1) -->
+  <dialog class="mt-dlg mt-qf" id="mt-qf" aria-labelledby="mt-qf-title">
+    <div class="mt-rx__in">
+      <header class="mt-dlg__head">
+        <h2 id="mt-qf-title">{t('qf.title')}</h2>
+        <button type="button" class="mt-x" data-close aria-label={t('qf.close')}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.close} /></button>
+      </header>
+      <form class="mt-form" data-qf-form novalidate>
+        <p class="mt-dlg__sub">{t('qf.sub')}</p>
+        <p class="mt-qf__who"><span class="mt-qf__avatar" aria-hidden="true">PR</span>{t('qf.who')}</p>
+        <label class="mt-field"><span>{t('qf.topic')}</span><select name="topic">{qfTopics.map((s, i) => <option value={i}>{s}</option>)}</select></label>
+        <label class="mt-field"><span>{t('qf.message')}</span><textarea name="message" rows="3"></textarea><em class="mt-err" data-err="message" hidden>{t('qf.errors.message')}</em></label>
+        <label class="mt-field"><span>{t('qf.contact')}</span><input name="contact" autocomplete="email" /><em class="mt-err" data-err="contact" hidden>{t('qf.errors.contact')}</em></label>
+        <button type="submit" class="mt-btn mt-btn--primary mt-btn--xl mt-btn--block">{t('qf.send')}</button>
+        <p class="mt-note">{t('qf.note')}</p>
+      </form>
+      <p class="mt-qf__sent" data-qf-sent hidden role="status"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icon.check} />{t('qf.sent')}</p>
+    </div>
+  </dialog>
+
+  <div class="mt-toasts" role="region" aria-label={t('toast.region')}><div aria-live="polite" data-toasts></div></div>
+
+  <template id="mt-card-tpl"><Card p={first[0]} lang={lang} loc={loc} sprite={sprite} /></template>
+  <script type="application/json" id="mt-data" set:html={JSON.stringify(payload)} />
+</BaseLayout>
+
+<script>
+  import { onPage } from '../../../../scripts/lifecycle';
+  import { initMatico } from '../../../../demos/matico/client/app';
+  onPage(() => initMatico());
+</script>
