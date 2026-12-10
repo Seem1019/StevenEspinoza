@@ -2,7 +2,7 @@
 
 > Se carga automáticamente vía `@docs/HANDOFF.md` en `CLAUDE.md`. Las reglas estables están en `CLAUDE.md`; este archivo es el **estado vivo**: actualízalo al terminar cada sesión (qué cambió, qué queda, fecha).
 
-**Última actualización:** 2026-11-09 · **Rama:** `main` (push directo, 2026-11-09) · **Último trabajo:** quinta demo, **Tesela Studio** (estudio de producto con IA, servicios profesionales), ver `docs/decisions.md` → "Demo Tesela Studio"; arreglo del scroll-driven de Turnio, Isola y Lumbre; óleos de dominio público, telón en el hero y fichas de operación scroll-driven en Tesela · **Árbol de trabajo:** limpio · **Remoto:** `origin` = `Seem1019/StevenEspinoza` (público) · **Publicado:** https://seem1019.github.io/StevenEspinoza/
+**Última actualización:** 2026-12-10 · **Rama:** `claude/sweet-curie-jkwfmo` (pendiente de PR/merge a `main`) · **Último trabajo:** sexta demo, **Matico**, farmacia online chilena que cumple la norma (receta validada en el checkout, bioequivalentes, precio por unidad, sin ofertas en medicamentos con receta, cadena de frío), ver `docs/decisions.md` → "Demo Matico" · **Árbol de trabajo:** limpio · **Remoto:** `origin` = `Seem1019/StevenEspinoza` (público) · **Publicado:** https://seem1019.github.io/StevenEspinoza/
 
 ---
 
@@ -25,14 +25,18 @@
 | **Lumbre**: restaurante "scroll-world" (entrada → barra → cocina → mesa), menú, reserva | ✅ | `src/demos/lumbre/` |
 | **Isola**: auriculares premium, three.js procedural que gira y se despieza con el scroll | ✅ | `src/demos/isola/` |
 | **Turnio**: landing SaaS (precios mensual/anual, tour, FAQ, alta) | ✅ | `src/demos/turnio/` |
+| **Matico**: farmacia online chilena (sector `health`). 72 productos con condición de venta (venta directa, receta simple, retenida, cheque), ficha con bioequivalentes y precio por unidad, subir receta (`?receta`, validación simulada por un Q.F.), carro con pasos Receta → Despacho → Datos y pago (`?cart&step`), cadena de frío, consentimiento de datos de salud aparte, diálogo "Cómo cumplimos la norma" (`?norma=`), consulta a un Q.F. (`?qf`), lista de precios CSV, texto grande | ✅ | `src/demos/matico/`, `src/pages/[lang]/demos/matico/` |
 | **Tesela Studio**: estudio de producto con IA, editorial y casi monocromo con óleos de dominio público (Met). Hero fijo guiado por el scroll: cubos isométricos + telón con un Van Gogh; fichas de operación animadas sobre cada pintura; casos en `<dialog>` (`?case=`), proceso en paneles apilados, formatos, brief (`?brief=`), tema oscuro | ✅ | `src/demos/tesela/` |
 | Motor de agentes compartido: cursores con nombre, flujo del orquestador, errores a propósito + revisión de QA | ✅ | `src/showcase/` (engine, flow, types), `src/components/site/AgentFlow.astro` |
 | Intro de la home: puerta "Empezar" → los agentes construyen la home real (≈39 s), "Ver la intro otra vez" | ✅ | `src/showcase/scenes/home.ts`, `src/showcase/intro.ts`, `src/pages/[lang]/index.astro` |
-| Showcase "agentes en vivo": 4 guiones de ≈37 s con 3 errores cada uno, empezar/pausar/saltar/repetir | ✅ | `src/pages/[lang]/showcase/`, `src/demos/<slug>/showcase/timeline.ts` |
+| Showcase "agentes en vivo": 6 guiones de ≈37 s con 3–4 errores cada uno, empezar/pausar/saltar/repetir | ✅ | `src/pages/[lang]/showcase/`, `src/demos/<slug>/showcase/timeline.ts` |
 | Memoria para agentes: CLAUDE.md, DESIGN.md (global + uno por demo), reglas, skills | ✅ | `.claude/rules/`, `.claude/skills/` |
 | Workflow de despliegue en Pages | ✅ (sin ejecutar) | `.github/workflows/deploy.yml` |
 
-**Última verificación (2026-11-09):**
+**Última verificación (2026-12-10):**
+- `npm run build`: sin errores ni avisos. Playwright: **52/52** (6 en `tests/matico.spec.ts`). Lighthouse móvil, todas las páginas: ver `reports/lighthouse/summary.md`; Matico es/en **100/100/100/100**, LCP 1,1 s, CLS 0, TBT 0 ms.
+
+**Verificación anterior (2026-11-09):**
 - `npm run build`: sin errores ni avisos.
 - Playwright: **44/44** pasan (7 en `tests/tesela.spec.ts`) (+6 de capturas cronometradas que solo corren con `npm run screenshots:agents`).
 - Lighthouse móvil (home es/en con la puerta de la intro, showcase y cada demo): **100/100/100/100**, LCP 0,9–1,4 s, CLS ≤ 0,012, TBT ≤ 10 ms.
@@ -49,6 +53,7 @@
    - Lumbre: la transición barra → cocina se ve como un fundido, no como avance de cámara (`src/demos/lumbre/styles/`).
    - Isola: en móvil, la sombra bajo el modelo se ve como una franja ancha (`src/demos/isola/three/scene.ts`).
    - Isola: su `BuildPreview` mide unos 2.420 px de alto (el contrato pide unos 2.200).
+   - Matico: la escena del showcase tiene 4 errores (las demás 3). El diálogo de la norma cita normas chilenas a 2026-12-10: si cambian (Ley 21.719 entra en vigor el 15-10-2027; una eventual Ley de Fármacos II), actualiza `matico.norma.*` en i18n y `docs/decisions.md`.
    - Brinco: la ruleta que se abre sola no crea entrada de historial, así que "atrás" no la cierra (Esc y su botón sí). Se arregla con `openUi` en lugar de `showModal` directo en `src/demos/brinco/client/app.ts`.
 
 6. **Detalles conocidos del motor de agentes:**
@@ -80,6 +85,8 @@
 - **`view()` sobre un elemento sticky:** su línea de tiempo incluye todo el tramo en que está pegado, así que un `animation-range` en % cambia de un panel a otro. Usa longitudes desde `cover 0` (ver las fichas de Tesela).
 - **Tests con scroll en Tesela:** la página tiene `scroll-behavior: smooth`; en Playwright usa `scrollTo({ top, behavior: 'instant' })` o mides a mitad del desplazamiento.
 - **Imagen diferida del hero de Tesela:** el `<picture>` lleva `data-srcset`/`data-src` y el script los aplica al primer scroll. Si cambias la imagen, mantén eso o la descarga compite con la carga inicial.
+- **Sprites SVG externos (`<use href="sprite.svg#id">`):** los colores por variable van en `style="fill:var(--x)"`, nunca en el atributo `fill="var(--x)"` (no funciona). Y ningún comentario del SVG puede contener `--`: el XML queda inválido y no se pinta ningún símbolo, sin error en consola.
+- **`astro preview` en Astro 7 se queda en segundo plano** ("Stop: astro preview stop"). Si arrancas uno a mano en 4330, Playwright lo reutiliza; si arrancas otro puerto, páralo con `npx astro preview stop` antes de correr los tests, o el `webServer` de Playwright falla con "exited early".
 - **Tamaño de three.js:** el chunk pesa unos 137 KB gz y por eso se subió `chunkSizeWarningLimit`. Nunca debe cargarse antes del primer scroll; Lighthouse no hace scroll.
 
 ## 5. Cómo verificar antes de dar algo por terminado
@@ -90,7 +97,7 @@ npm run screenshots
 npm run lighthouse
 ```
 - **Build:** debe salir sin avisos.
-- **Tests:** deben pasar 44/44 o más.
+- **Tests:** deben pasar 52/52 o más.
 - **Capturas:** se guardan en `test-results/screenshots`; revísalas a 390 y 1440 px.
 - **Lighthouse:** objetivo rendimiento ≥ 90, accesibilidad, buenas prácticas y SEO ≥ 95, LCP < 2,5 s, CLS < 0,1.
 

@@ -1,0 +1,39 @@
+---
+/**
+ * Product card (SSR for the first batch and the offers row; the client clones it from <template> for the rest).
+ * Every slot is always present and toggled with `hidden`, so client and server render the same box.
+ */
+import type { Product } from './catalog';
+import { COND_SLUGS, FORMS, PACKS, UNIT_KINDS } from './catalog';
+import { money, unitPrice, fill } from './format';
+import { useT, type Lang } from '../../i18n';
+
+interface Props { p: Product; lang: Lang; loc: string; sprite: string }
+const { p, lang, loc, sprite } = Astro.props;
+const t = useT(lang, 'matico');
+const cond = COND_SLUGS[p.cond];
+const up = unitPrice(p.price, p.units, p.uk);
+const [pk, pk2] = PACKS[p.pack];
+const needsRx = p.cond === 2 || p.cond === 3;
+const storeOnly = p.cond === 4;
+---
+<li class="mc" data-id={p.id} style={`--pk:${pk};--pk2:${pk2}`}>
+  <div class="mc__art" data-p={p.id}>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href={`${sprite}#${FORMS[p.form]}`} /></svg>
+    <span class="mt-tag mt-tag--off mc__off" hidden={!p.off}>{t('offers.off', { n: p.off })}</span>
+  </div>
+  <div class="mc__tags">
+    <span class={`mt-tag mt-tag--${cond || 'none'} mc__cond`} hidden={!cond}>{cond ? t(`conds.${cond}`) : ''}</span>
+    <span class="mt-tag mt-tag--bio mc__bio" hidden={!p.bioeq}>{t('card.bioeq')}</span>
+    <span class="mt-tag mt-tag--cold mc__cold" hidden={!p.cold}>{t('card.cold')}</span>
+  </div>
+  <h3 class="mc__name"><button type="button" data-p={p.id} aria-label={t('card.view', { name: p.name })}>{p.name}</button></h3>
+  <p class="mc__pres">{p.pres} · {p.maker}</p>
+  <p class="mc__price"><strong>{money(p.price, loc)}</strong> <s hidden={!p.orig}>{p.orig ? t('card.before', { v: money(p.orig, loc) }) : ''}</s></p>
+  <p class="mc__unit">{up ? fill(t('card.per'), { v: money(up.v, loc), u: t(`units.${UNIT_KINDS[p.uk]}`) }) : ' '}</p>
+  <div class="mc__foot">
+    <button type="button" class="mt-btn mt-btn--add mc__add" data-add={p.id} aria-label={t('card.addLabel', { name: p.name })} hidden={storeOnly}><span>{t('card.add')}</span></button>
+    <span class="mc__store" hidden={!storeOnly}>{t('card.storeOnly')}</span>
+    <span class="mc__rx" hidden={!needsRx}>{t('card.needsRx')}</span>
+  </div>
+</li>

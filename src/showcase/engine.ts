@@ -637,7 +637,7 @@ export class AgentEngine {
     const el = this.first(e.def.target);
     if (!el) return;
     this.markState(e, 'fixing', c.id);
-    if (!I) el.style.transition = 'color 500ms, background-color 500ms, border-color 500ms, box-shadow 500ms';
+    if (!I) el.style.transition = 'color 500ms, background-color 500ms, border-color 500ms, box-shadow 500ms, opacity 500ms';
     Object.keys(e.def.paint ?? {}).forEach((k) => el.style.removeProperty(k));
     if (e.def.swap) { const p = this.pristine.get(el); if (p) el.innerHTML = p.html; }
     const from = this.getXf(el);

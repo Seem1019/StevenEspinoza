@@ -1,7 +1,7 @@
 # Créditos y licencias
 
 ## Imágenes
-Todas las ilustraciones (productos, escenas del restaurante, producto 3D, iconos) están dibujadas en el proyecto con SVG/CSS o generadas por código (three.js procedimental). No hay fotos de personas ni de marcas. Si se añade una imagen de terceros, regístrala aquí: archivo, autor, fuente, licencia.
+Todas las ilustraciones (productos, envases de la farmacia, escenas del restaurante, producto 3D, iconos) están dibujadas en el proyecto con SVG/CSS o generadas por código (three.js procedimental). No hay fotos de personas ni de marcas. Si se añade una imagen de terceros, regístrala aquí: archivo, autor, fuente, licencia.
 
 ### Pinturas de Tesela Studio (`src/demos/tesela/assets/paintings/`)
 Obras de dominio público del Metropolitan Museum of Art, programa Open Access (CC0, `isPublicDomain: true` en su API). Recortadas para quitar el marco y reducidas; cada una lleva una cartela visible en la demo.
@@ -17,7 +17,7 @@ Obras de dominio público del Metropolitan Museum of Art, programa Open Access (
 Fuente: https://www.metmuseum.org/art/collection/search/<ID> · API: `collectionapi.metmuseum.org/public/collection/v1/objects/<ID>`.
 
 ## Fuentes (self-hosted vía Fontsource, SIL Open Font License 1.1)
-Bricolage Grotesque, Instrument Sans, Inter, JetBrains Mono, Fraunces, Work Sans, Manrope, Plus Jakarta Sans, Hanken Grotesk, Space Grotesk, Space Mono.
+Bricolage Grotesque, Instrument Sans, Inter, JetBrains Mono, Fraunces, Work Sans, Manrope, Plus Jakarta Sans, Hanken Grotesk, Space Grotesk, Space Mono, Atkinson Hyperlegible Next (Braille Institute of America).
 
 ## Código y skills de terceros
 - `landing-page-design` — elayadesign/ai-design-skills, MIT (`.claude/skills/landing-page-design/LICENSE`).

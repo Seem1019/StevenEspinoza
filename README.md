@@ -28,6 +28,7 @@ Todo sale de [`src/data/profile.ts`](src/data/profile.ts): web, QR del contacto 
 | Isola | Marca premium | Auriculares en 3D que giran y se despiezan con el scroll |
 | Turnio | SaaS / servicios | Landing de conversión: propuesta de valor, prueba social de ejemplo, precios, FAQ, CTA |
 | Tesela Studio | Servicios profesionales | Estudio de producto con IA, estilo editorial de galería: hero fijo guiado por el scroll, casos en diálogo, proceso en paneles apilados, tema oscuro y brief en la página |
+| Matico | Farmacia online (Chile) | E-commerce de farmacia que cumple la norma chilena: condición de venta en cada producto, receta adjunta y validada por un Q.F. dentro del checkout, bioequivalentes y precio por unidad, sin ofertas en medicamentos con receta, despacho por comuna con cadena de frío, lista de precios en CSV y modo de texto grande |
 
 Marcas, productos y datos de las demos son ficticios.
 

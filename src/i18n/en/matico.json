@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "name": "Matico",
+    "title": "Matico · Online pharmacy with checked prescriptions, bioequivalents and delivery in Chile",
+    "tagline": "A Chilean online pharmacy that sells like a modern store and complies like a pharmacy.",
+    "description": "Matico is a fictional online pharmacy for Chile: every medicine shows its sale condition, the cart asks for the prescription before payment and a pharmacist checks it, with bioequivalent alternatives and unit prices. It follows Chile's pharmacy e-commerce rules, the Drug Law, consumer protection law and health-data privacy.",
+    "features": [
+      "Prescription attached and checked by a pharmacist before dispatch",
+      "Bioequivalents and unit price on every product",
+      "Over the counter, simple, retained and controlled prescriptions kept apart",
+      "Delivery by district, cold chain and in-store pickup"
+    ]
+  },
+  "strip": {
+    "label": "Pharmacy information",
+    "auth": "Pharmacy licensed to sell online (sample)",
+    "dt": "Technical director: Paula Rivas Araya, pharmacist",
+    "hours": "Pharmacist on call from 8:00 to 22:00",
+    "large": "Large text",
+    "how": "How we follow the rules"
+  },
+  "header": {
+    "home": "Matico pharmacy, home",
+    "word": "pharmacy",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Name, active ingredient or symptom",
+    "searchSubmit": "Search",
+    "rx": "Upload prescription",
+    "cart": "Cart",
+    "cartCount": "{n} items in the cart",
+    "catsLabel": "Categories"
+  },
+  "cats": ["Medicines", "Skincare", "Personal care", "Baby and mum", "Vitamins and supplements", "First aid", "Health at home"],
+  "conds": {
+    "vd": "Over the counter",
+    "r": "Prescription",
+    "rr": "Retained prescription",
+    "rch": "Controlled prescription"
+  },
+  "hero": {
+    "eyebrow": "Online pharmacy · Santiago area and all of Chile",
+    "title": "Your medicines, prescription checked, at your door today",
+    "sub": "Over-the-counter items go straight to checkout. For the rest, upload your prescription: a pharmacist reviews it before we dispatch.",
+    "ctaRx": "Upload my prescription",
+    "ctaShop": "Browse products",
+    "trust": ["Pharmacist online from 8:00 to 22:00", "Bioequivalent alternative on every product", "Unit price, VAT included"]
+  },
+  "tracker": {
+    "label": "Sample order tracking",
+    "order": "Order MT-48213",
+    "sample": "Sample",
+    "steps": ["Prescription received", "Checked by pharmacist", "On its way"],
+    "eta": "Arrives today, 18:30–19:30",
+    "lines": [
+      { "n": "Losartan 50 mg", "d": "30 tablets · Lab. Llaima", "tag": "Bioequivalent", "price": 3990 },
+      { "n": "Sunscreen fluid SPF 50+", "d": "50 ml tube · Nalca Derm", "tag": "", "price": 11990 }
+    ],
+    "saving": "You chose the bioequivalent: you save CLP 11,000",
+    "courier": "Courier 12 minutes away",
+    "sealed": "Sealed bag · signed delivery"
+  },
+  "law": {
+    "title": "Buying medicines online, by the book",
+    "sub": "Chilean regulation is not small print here: it is how the store works.",
+    "open": "See what the rules say",
+    "items": [
+      { "id": "receta", "title": "Prescription checked by a pharmacist", "text": "The cart asks for the prescription before payment and a pharmacist reviews it before dispatch." },
+      { "id": "bioeq", "title": "Bioequivalents in plain sight", "text": "Active ingredient first, then the alternatives with the same effect, sorted by price." },
+      { "id": "precios", "title": "Unit price, VAT included", "text": "Final price plus price per tablet or per 100 ml. No offers on prescription medicines." },
+      { "id": "despacho", "title": "Delivery that protects the medicine", "text": "Sealed bag, signed delivery and cold chain only where it can be guaranteed." },
+      { "id": "datos", "title": "Health data protected", "text": "Your prescription is used only for your order, under a separate, explicit consent." },
+      { "id": "consumidor", "title": "Protected purchase", "text": "Total and delivery time before paying, written confirmation and a right to withdraw." }
+    ]
+  },
+  "norma": {
+    "title": "How we follow the rules",
+    "close": "Close",
+    "tabsLabel": "Topics",
+    "lawLabel": "What the rules require",
+    "storeLabel": "How this store handles it",
+    "refsLabel": "Regulations",
+    "disclaimer": "An indicative summary of Chilean regulation in force in December 2026, written for this demo. It is not legal advice: a real pharmacy reviews it with its technical director and legal counsel.",
+    "topics": {
+      "receta": {
+        "tab": "Prescriptions",
+        "title": "Prescription checked before dispatch",
+        "law": [
+          "Pharmacies may sell medicines online with authorisation from the ISP (Chile's public health institute), under the Pharmacy Regulation (Decree 466 of 1984) as amended by Decree 58 of 2020.",
+          "Over the counter: no prescription. Prescription: it must be sent to the pharmacy (electronic or scanned) before delivery. Retained prescription: the pharmacy keeps it, and an electronic one is validated in the Ministry of Health system before delivery.",
+          "Medicines that need a controlled prescription (receta cheque) cannot be sold online."
+        ],
+        "store": [
+          "Every medicine shows its sale condition with a colour and a label.",
+          "The cart asks for the prescription before payment and a pharmacist checks it before the order is packed. If it does not match, we cancel that line and refund it.",
+          "Retained paper prescription: the courier collects the original on delivery. Controlled prescription: the price is shown, but it is sold only in store."
+        ],
+        "refs": ["Decree 466/1984, Pharmacy Regulation (Title VI bis)", "Decree 58/2020, Ministry of Health", "Health Code, art. 100"]
+      },
+      "bioeq": {
+        "tab": "Bioequivalents",
+        "title": "Bioequivalent alternative on every product",
+        "law": [
+          "The Drug Law (Law 20,724 of 2014) promotes bioequivalent medicines: same active ingredient, strength and form, with equivalence proven to the ISP.",
+          "Prescriptions name the active ingredient by its international non-proprietary name (INN), and a pharmacy selling online must offer the bioequivalent alternative, keep the minimum stock list and allow split-pack sales."
+        ],
+        "store": [
+          "Each product shows the active ingredient first and the laboratory after it.",
+          "Below, we list the alternatives with the same ingredient and strength, sorted by price and marked Bioequivalent.",
+          "In the cart we suggest the cheapest alternative. Switching is optional and the pharmacist confirms it against your prescription."
+        ],
+        "refs": ["Law 20,724 (Drug Law)", "Decree 466/1984, Title VI bis"]
+      },
+      "precios": {
+        "tab": "Prices",
+        "title": "Clear prices: per unit, VAT included",
+        "law": [
+          "Pharmacies must state the price of every product in a clear, timely and verifiable way.",
+          "The unit price is given per tablet or dose, and per 100 ml for liquids. Pharmacies selling online also report their prices, offers and discounts to the Ministry of Health.",
+          "Only over-the-counter medicines may be advertised."
+        ],
+        "store": [
+          "Final price with VAT on every card and, below it, the unit price.",
+          "Full price list, downloadable as CSV from the footer.",
+          "Offers only on products that are not prescription medicines: we never feature or discount a prescription medicine."
+        ],
+        "refs": ["Law 20,724 (Drug Law)", "Health Code, art. 100", "Decree 466/1984, Title VI bis"]
+      },
+      "despacho": {
+        "tab": "Delivery",
+        "title": "Delivery that protects the medicine",
+        "law": [
+          "Delivery can be in-house or outsourced, but sanitary responsibility stays with the pharmacy.",
+          "The technical director, a pharmacist, makes sure shipping preserves the medicine's stability and quality. Split-pack medicines travel with their patient leaflet."
+        ],
+        "store": [
+          "Sealed bag labelled per order. We hand it to the buyer or another adult, against a signature.",
+          "Cold chain (insulin, for example): same-day delivery in the Santiago area in a chilled box, or in-store pickup only.",
+          "Exact cost and delivery time per district before you pay."
+        ],
+        "refs": ["Decree 466/1984, Title VI bis", "Decree 58/2020, Ministry of Health"]
+      },
+      "datos": {
+        "tab": "Health data",
+        "title": "Your health data, protected",
+        "law": [
+          "A prescription reveals your health: it is sensitive data. Law 19,628 applies today and only allows processing it with your authorisation or where the law permits.",
+          "Law 21,719 replaces it with stronger rights (access, rectification, erasure, objection, portability and blocking) and a Data Protection Agency. Law 21,855 postponed its entry into force to 15 October 2027."
+        ],
+        "store": [
+          "A separate, explicit, unticked consent to use your prescription.",
+          "The prescription is used only to check and dispatch your order, never for marketing.",
+          "No tracking cookies. In this demo no data leaves your browser."
+        ],
+        "refs": ["Law 19,628", "Law 21,719", "Law 21,855"]
+      },
+      "consumidor": {
+        "tab": "Consumer",
+        "title": "A protected purchase from start to finish",
+        "law": [
+          "Before payment, the shop must show the total price, delivery included, and the delivery time.",
+          "After the purchase it sends a written confirmation. Distance purchases carry a 10-day right of withdrawal from receipt, plus the legal guarantee if the product is faulty."
+        ],
+        "store": [
+          "Summary with total, VAT, delivery and timing right before the pay button.",
+          "Email confirmation with the electronic receipt.",
+          "Withdrawal for sealed, unused products. For safety we do not take back opened or cold-chain medicines. Supplier details and complaints channel in the footer."
+        ],
+        "refs": ["Law 19,496 on Consumer Protection", "Law 21,398 (Pro-Consumer Law)", "E-commerce Regulation"]
+      }
+    }
+  },
+  "offers": {
+    "title": "This week's offers",
+    "note": "Only on products that are not prescription medicines (Health Code, art. 100). Sample prices.",
+    "off": "-{n}%"
+  },
+  "catalog": {
+    "title": "All products",
+    "sample": "Sample catalogue, laboratories and prices.",
+    "results": "{n} products",
+    "all": "All",
+    "chipsLabel": "Filter by category",
+    "sort": "Sort",
+    "sorts": { "rel": "Relevance", "low": "Lowest price", "high": "Highest price", "unit": "Lowest unit price", "az": "Name A–Z" },
+    "filters": "Filters",
+    "empty": "No products match those filters.",
+    "clear": "Clear filters",
+    "searching": "Results for “{q}”",
+    "loading": "Loading more products…",
+    "end": "You've reached the end of the catalogue."
+  },
+  "filters": {
+    "title": "Filters",
+    "close": "Close filters",
+    "category": "Category",
+    "cond": "Sale condition",
+    "condAny": "All",
+    "condNone": "Not a medicine",
+    "bioeq": "Bioequivalents only",
+    "price": "Maximum price",
+    "priceAny": "No limit",
+    "priceUpTo": "Up to {v}",
+    "apply": "Show {n} products",
+    "clear": "Clear"
+  },
+  "card": {
+    "add": "Add",
+    "added": "Added",
+    "addLabel": "Add {name} to the cart",
+    "needsRx": "Prescription asked at checkout",
+    "storeOnly": "In store only",
+    "view": "See details of {name}",
+    "before": "Regular {v}",
+    "bioeq": "Bioequivalent",
+    "cold": "Cold chain",
+    "per": "{v} per {u}"
+  },
+  "units": {
+    "tab": "tablet",
+    "cap": "capsule",
+    "ml": "100 ml",
+    "g": "100 g",
+    "u": "unit",
+    "dose": "dose",
+    "sachet": "sachet"
+  },
+  "product": {
+    "close": "Close product",
+    "dci": "Active ingredient",
+    "presentation": "Pack",
+    "maker": "Laboratory",
+    "brand": "Brand",
+    "reg": "ISP registration",
+    "regFake": "fictional",
+    "cond": "Sale condition",
+    "condText": {
+      "vd": "You can buy it without a prescription.",
+      "r": "At checkout we ask for the prescription (electronic or a photo). A pharmacist checks it before dispatch.",
+      "rr": "Retained prescription: an electronic one is validated online; for a paper one, the courier collects the original on delivery.",
+      "rch": "By law it cannot be sold online. You can buy it at our pharmacies with the controlled prescription."
+    },
+    "notMed": "Not a medicine: no prescription needed.",
+    "sampleCond": "Sample sale condition and registration. In a real pharmacy they come from each product's sanitary registration.",
+    "alts": "Same active ingredient and strength",
+    "altsNote": "Bioequivalent: the ISP verified it works the same as the reference medicine.",
+    "current": "You're viewing this one",
+    "save": "You save {amount}",
+    "see": "View",
+    "leaflet": "Patient information leaflet",
+    "leafletText": "Read the leaflet before using the medicine: what it is for, how to take it, contraindications and side effects. If in doubt, ask your doctor or our pharmacist.",
+    "cold": "Needs cold chain: same-day delivery in the Santiago area or in-store pickup only.",
+    "qty": "Quantity",
+    "less": "Remove one",
+    "more": "Add one",
+    "add": "Add to cart",
+    "added": "Added to cart",
+    "goCart": "Go to cart",
+    "unitPrice": "Unit price",
+    "iva": "VAT included",
+    "askQf": "Ask a pharmacist"
+  },
+  "rx": {
+    "title": "Upload your prescription",
+    "sub": "A pharmacist reviews it and builds your order with what it lists.",
+    "modeLabel": "Which prescription do you have?",
+    "electronic": "Electronic prescription",
+    "electronicHint": "Number and patient's RUT",
+    "paper": "Paper prescription",
+    "paperHint": "Clear photo or PDF",
+    "folio": "Prescription number",
+    "folioHint": "6 to 12 digits",
+    "rut": "Patient's RUT (Chilean ID)",
+    "file": "Photo or PDF of the prescription",
+    "fileNote": "In this demo the file never leaves your browser.",
+    "consent": "I authorise Matico to use this prescription and my health data only to check and dispatch my order.",
+    "send": "Send for checking",
+    "validating": "A pharmacist is reviewing your prescription…",
+    "validated": "Prescription checked",
+    "simulated": "Simulation",
+    "validatedText": "We found these medicines on your prescription. We suggest the cheapest bioequivalent:",
+    "addAll": "Add to cart",
+    "added": "Added to cart",
+    "goCart": "Go to cart",
+    "retained": "If it is a retained paper prescription, the courier will collect the original on delivery.",
+    "close": "Close",
+    "errors": {
+      "folio": "Enter the number: 6 to 12 digits.",
+      "rut": "Check the RUT: the check digit doesn't match.",
+      "file": "Attach a photo or PDF of the prescription.",
+      "consent": "We need your authorisation to review the prescription."
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "close": "Close cart",
+    "back": "Back",
+    "empty": "Your cart is empty.",
+    "emptyCta": "Browse products",
+    "subtotal": "Subtotal",
+    "savings": "Savings on offers",
+    "shipping": "Delivery",
+    "shipLater": "In the next step",
+    "free": "Free",
+    "total": "Total",
+    "iva": "Includes VAT (19%): {amount}",
+    "less": "Remove one {name}",
+    "more": "Add one {name}",
+    "remove": "Remove {name}",
+    "needsRx": "Needs {cond}",
+    "swap": "Bioequivalent from {maker}: {amount} less",
+    "swapBtn": "Switch",
+    "swapped": "Switched to the bioequivalent: you save {amount}",
+    "freeShip": "{amount} more for free delivery in the Santiago area",
+    "freeShipOk": "You get free delivery in the Santiago area",
+    "continue": "Continue",
+    "steps": ["Cart", "Prescription", "Delivery", "Details and payment", "Done"],
+    "stepsLabel": "Checkout steps"
+  },
+  "checkout": {
+    "rxTitle": "Prescription for your order",
+    "rxSub": "These products need a prescription. A pharmacist checks it before your order is packed.",
+    "rxAttached": "Prescription attached: {what}",
+    "rxElectronic": "electronic, number {folio}",
+    "rxPaper": "photo or PDF “{file}”",
+    "rxAdd": "Attach prescription",
+    "rxChange": "Change prescription",
+    "rxNone": "No prescription attached yet.",
+    "rxDeclare": "I declare the prescription is valid and belongs to the patient.",
+    "rxRetained": "Your order includes retained-prescription medicines: for a paper prescription, the courier will collect the original on delivery.",
+    "rxBlocked": "Attach the prescription and tick the declaration to continue.",
+    "shipTitle": "How do you want it?",
+    "home": "Home delivery",
+    "homeHint": "By district",
+    "pickup": "In-store pickup",
+    "pickupHint": "Free · ready in 2 hours",
+    "comuna": "District",
+    "comunas": ["Providencia", "Ñuñoa", "Santiago Centro", "Las Condes", "Vitacura", "Macul", "La Florida", "Maipú", "Puente Alto", "Other region"],
+    "window": "Delivery window",
+    "windows": ["Today, 18:00–21:00", "Tomorrow, 9:00–13:00", "Tomorrow, 15:00–19:00"],
+    "regionWindow": "48 to 72 business hours",
+    "store": "Pharmacy",
+    "stores": ["Matico Providencia · Av. Ejemplo 1234", "Matico Ñuñoa · Calle Muestra 567", "Matico Maipú · Pasaje Demo 89"],
+    "cold": "Your order has cold-chain products: same-day delivery in the Santiago area or in-store pickup only.",
+    "coldBlocked": "Pick a Santiago-area district with delivery today, or in-store pickup.",
+    "dataTitle": "Your details",
+    "name": "Full name",
+    "rut": "RUT (Chilean ID)",
+    "rutHint": "For the receipt and the prescription check",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Delivery address",
+    "payTitle": "Payment method",
+    "methods": { "card": "Debit or credit card", "transfer": "Bank transfer" },
+    "terms": "I accept the terms and conditions and the withdrawal policy.",
+    "health": "I authorise the use of my prescription and health data only to check and dispatch this order.",
+    "marketing": "Send me offers by email (optional, never on prescription medicines).",
+    "readTerms": "Read the terms",
+    "summary": "Summary before payment",
+    "eta": "Delivery",
+    "pay": "Pay {amount}",
+    "paying": "Processing payment…",
+    "next": "Continue",
+    "note": "Simulated payment: nothing is charged and no data leaves your browser.",
+    "errors": {
+      "name": "Enter your full name.",
+      "rut": "Check the RUT: the check digit doesn't match.",
+      "email": "Check the email.",
+      "phone": "Enter a 9-digit phone number.",
+      "address": "Enter the delivery address.",
+      "terms": "You need to accept the terms.",
+      "health": "Without this authorisation we can't check your prescription."
+    },
+    "doneTitle": "Order received",
+    "doneOrder": "Order {id}",
+    "doneSteps": ["A pharmacist checks your prescription (about 15 minutes)", "We pack your order in a sealed bag", "Delivery: {eta}"],
+    "doneStepsNoRx": ["Payment confirmed", "We pack your order in a sealed bag", "Delivery: {eta}"],
+    "doneMail": "We sent the confirmation and the electronic receipt to {email} (simulated).",
+    "doneRetracto": "You have 10 days from receipt to withdraw from sealed products.",
+    "doneRetained": "Keep the original prescription at hand: the courier will collect it.",
+    "doneCta": "Keep shopping"
+  },
+  "qf": {
+    "title": "Talk to a pharmacist",
+    "sub": "Free guidance on how to take a medicine, interactions or bioequivalents.",
+    "who": "Pharmacist on duty: Paula Rivas Araya (fictional person)",
+    "topic": "What is your question about?",
+    "topics": ["How to take a medicine", "Interactions", "Bioequivalents", "My order or prescription"],
+    "message": "Your question",
+    "contact": "Phone or email to reply to",
+    "send": "Send question",
+    "sent": "Question sent (simulation). A pharmacist will contact you in about 10 minutes.",
+    "note": "Pharmacist guidance does not replace a medical consultation. In an emergency call 131.",
+    "close": "Close",
+    "errors": { "message": "Tell us your question.", "contact": "Leave a phone or email." }
+  },
+  "pharm": {
+    "title": "Questions about a medicine?",
+    "text": "A pharmacist guides you by chat or phone, every day from 8:00 to 22:00, free of charge.",
+    "cta": "Talk to a pharmacist",
+    "points": ["How and when to take it", "Interactions with what you already take", "Whether a bioequivalent suits you"]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      { "q": "Can I buy antibiotics online?", "a": "Yes, with a prescription. Antibiotics need a retained prescription: an electronic one is validated before dispatch; for a paper one, the courier collects the original when handing over your order." },
+      { "q": "Why can't I buy some medicines here?", "a": "Those that need a controlled prescription (some narcotics and psychotropics) cannot be sold online. We show their price, but they are sold only in store, with the controlled prescription." },
+      { "q": "What does bioequivalent mean?", "a": "That the ISP verified it works the same as the reference medicine: same active ingredient, strength and form. It usually costs much less. If your prescription allows it, you can choose it and the pharmacist confirms." },
+      { "q": "When will my order arrive?", "a": "In the Santiago area, the same day if you order before 14:00. To other regions, 48 to 72 business hours. Before paying you see the exact cost and time for your district." },
+      { "q": "Can I return a product?", "a": "You have 10 days from receipt to withdraw, if the product is sealed and unused. For safety we do not take back opened or cold-chain medicines. If something arrives damaged or wrong, we replace it at no cost." },
+      { "q": "What do you do with my prescription and data?", "a": "Your prescription is health data: we only use it, with your explicit authorisation, to check and dispatch your order, and keep it as long as the rules require. We never use it for marketing." }
+    ]
+  },
+  "final": {
+    "title": "Run a pharmacy? I'll build yours like this.",
+    "text": "Fast on a phone, clear about prescriptions, with compliance solved in the design.",
+    "cta": "Let's talk"
+  },
+  "footer": {
+    "label": "Matico footer",
+    "legalTitle": "Supplier details",
+    "legal": [
+      "Farmacia Matico SpA · RUT 76.543.210-K",
+      "Av. Ejemplo 1234, Providencia, Santiago",
+      "Technical director: Paula Rivas Araya, pharmacist",
+      "Sanitary authorisation: Res. Ex. No. 0000/2026, SEREMI de Salud RM",
+      "ISP authorisation for online sales: No. 0000/2026"
+    ],
+    "fictional": "All of these details are fictional.",
+    "helpTitle": "Help and legal",
+    "help": { "consumidor": "Terms, withdrawal and complaints", "datos": "Privacy and health data", "despacho": "Delivery and cold chain", "receta": "How prescriptions work" },
+    "prices": "Price list (CSV)",
+    "hoursTitle": "Contact",
+    "hours": ["Pharmacist service: every day, 8:00 to 22:00", "contacto@matico.example", "+56 2 2000 0000"],
+    "notice": "Medicines require care: read the patient information leaflet and, if in doubt, ask your doctor or pharmacist. Prices include VAT and apply only to purchases on this site. Images are illustrative.",
+    "made": "Matico is a fictional demo by Steven Espinoza: brand, laboratories, registrations, authorisations, people and prices are invented."
+  },
+  "toast": {
+    "region": "Notifications",
+    "added": "{name} added to the cart",
+    "rxAdded": "Prescription items added to the cart",
+    "large": "Large text on",
+    "normal": "Regular text"
+  },
+  "csv": {
+    "header": ["id", "product", "pack", "laboratory_or_brand", "category", "sale_condition", "bioequivalent", "price_clp_vat_included", "regular_price_clp", "unit_price_clp", "unit"],
+    "yes": "yes",
+    "no": "no",
+    "none": "not a medicine"
+  },
+  "makers": ["Lab. Llaima", "Lab. Tolhuaca", "Lab. Licancabur", "Lab. Antuco", "Lab. Puyehue", "Matico", "Nalca Derm", "Pudú Bebé", "Lenga Vital", "Alerce Salud"],
+  "items": {
+    "paracetamol500": { "n": "Paracetamol 500 mg", "p": "16 tablets", "s": "pain fever headache acetaminophen" },
+    "ibuprofeno400": { "n": "Ibuprofen 400 mg", "p": "20 coated tablets", "s": "pain fever inflammation" },
+    "loratadina10": { "n": "Loratadine 10 mg", "p": "30 tablets", "s": "allergy hay fever sneezing" },
+    "cetirizina10": { "n": "Cetirizine 10 mg", "p": "30 coated tablets", "s": "allergy itching" },
+    "aas100": { "n": "Acetylsalicylic acid 100 mg", "p": "30 tablets" },
+    "sro": { "n": "Oral rehydration salts", "p": "4 sachets", "s": "diarrhoea dehydration" },
+    "clotrimazol": { "n": "Clotrimazole cream 1%", "p": "20 g tube", "s": "fungal athlete's foot" },
+    "ibuprofenoSusp": { "n": "Ibuprofen suspension 100 mg/5 ml", "p": "100 ml bottle", "s": "fever pain children" },
+    "losartan50": { "n": "Losartan 50 mg", "p": "30 coated tablets" },
+    "metformina850": { "n": "Metformin 850 mg", "p": "30 tablets" },
+    "atorvastatina20": { "n": "Atorvastatin 20 mg", "p": "30 coated tablets" },
+    "levotiroxina100": { "n": "Levothyroxine 100 mcg", "p": "50 tablets" },
+    "amlodipino5": { "n": "Amlodipine 5 mg", "p": "30 tablets" },
+    "omeprazol20": { "n": "Omeprazole 20 mg", "p": "30 capsules" },
+    "salbutamol": { "n": "Salbutamol 100 mcg/dose, inhaler", "p": "200 doses" },
+    "insulinaNph": { "n": "Human insulin NPH 100 IU/ml", "p": "10 ml vial" },
+    "amoxicilina500": { "n": "Amoxicillin 500 mg", "p": "21 capsules" },
+    "azitromicina500": { "n": "Azithromycin 500 mg", "p": "3 coated tablets" },
+    "sertralina50": { "n": "Sertraline 50 mg", "p": "30 coated tablets" },
+    "metilfenidato10": { "n": "Methylphenidate 10 mg", "p": "30 tablets" },
+    "solarFluid": { "n": "Sunscreen fluid SPF 50+", "p": "50 ml tube", "s": "sun" },
+    "solarKids": { "n": "Kids sunscreen spray SPF 50+", "p": "200 ml spray", "s": "sun children" },
+    "hidratante": { "n": "Moisturising cream for dry skin", "p": "200 ml jar", "s": "dry skin" },
+    "limpiador": { "n": "Facial cleansing gel, oily skin", "p": "150 ml bottle", "s": "acne oily" },
+    "serumC": { "n": "Vitamin C 10% face serum", "p": "30 ml dropper", "s": "dark spots" },
+    "micelar": { "n": "Micellar water, sensitive skin", "p": "400 ml bottle", "s": "make-up remover" },
+    "balsamo": { "n": "Repairing lip balm", "p": "4 g stick", "s": "lips" },
+    "pastaDental": { "n": "Fluoride toothpaste 1,450 ppm", "p": "90 g tube", "s": "teeth cavities" },
+    "enjuague": { "n": "Alcohol-free mouthwash", "p": "500 ml bottle", "s": "breath" },
+    "shampooAnticaspa": { "n": "Anti-dandruff shampoo", "p": "300 ml bottle", "s": "dandruff" },
+    "desodorante": { "n": "Alcohol-free spray deodorant", "p": "150 ml spray" },
+    "cepillo": { "n": "Soft toothbrush", "p": "Pack of 2", "s": "teeth" },
+    "hilo": { "n": "Waxed dental floss", "p": "50 m roll", "s": "teeth" },
+    "panalesM": { "n": "Nappies, stage 3 (M)", "p": "48 nappies", "s": "baby diapers" },
+    "panalesG": { "n": "Nappies, stage 4 (L)", "p": "44 nappies", "s": "baby diapers" },
+    "toallitas": { "n": "Unscented baby wipes", "p": "80 wipes", "s": "baby" },
+    "cremaZinc": { "n": "Zinc oxide nappy rash cream", "p": "100 g tube", "s": "baby rash" },
+    "shampooBebe": { "n": "Tear-free baby shampoo", "p": "400 ml bottle", "s": "baby" },
+    "vitD3": { "n": "Vitamin D3 1,000 IU", "p": "60 softgels", "s": "vitamin" },
+    "magnesio": { "n": "Magnesium + vitamin B6", "p": "60 tablets", "s": "cramps tiredness" },
+    "omega3": { "n": "Omega 3 1,000 mg", "p": "90 softgels" },
+    "multivit": { "n": "Adult multivitamin", "p": "30 tablets", "s": "vitamins" },
+    "vitC": { "n": "Vitamin C 1 g effervescent", "p": "20 tablets", "s": "immune" },
+    "probiotico": { "n": "Probiotic, 10 strains", "p": "30 capsules", "s": "digestion" },
+    "alcoholGel": { "n": "Hand sanitiser gel 70%", "p": "250 ml bottle", "s": "hands" },
+    "apositos": { "n": "Assorted adhesive plasters", "p": "Box of 40", "s": "wounds cuts" },
+    "gasa": { "n": "Sterile gauze 10 × 10 cm", "p": "10 sachets", "s": "wounds" },
+    "venda": { "n": "Elastic bandage 10 cm", "p": "1 unit", "s": "sprain" },
+    "mascarillas": { "n": "3-ply disposable face masks", "p": "Box of 50" },
+    "tensiometro": { "n": "Digital upper-arm blood pressure monitor", "p": "1 unit", "s": "blood pressure" },
+    "termometro": { "n": "Flexible digital thermometer", "p": "1 unit", "s": "fever" },
+    "oximetro": { "n": "Pulse oximeter", "p": "1 unit", "s": "oxygen saturation" },
+    "pastillero": { "n": "Weekly pill organiser, 4 doses a day", "p": "1 unit" }
+  },
+  "showcase": {
+    "say": {
+      "aDesign": "Brand, header and prescription tags",
+      "aCopy": "Headline, rules and product copy",
+      "aFrontend": "Catalogue, cart and tracking",
+      "aQa": "I'll review when you're done",
+      "dPalette": "Slate, copper, a colour per condition",
+      "dTags": "One colour and one label each",
+      "cHero": "Medicines, prescription checked",
+      "cLaw": "Six rules, six cards",
+      "cMeet": "Can I take the offer card?",
+      "dMeet": "All yours, I'm off to the cart",
+      "fGrid": "Catalogue in four columns",
+      "fTracker": "Sample order on its way",
+      "fCart": "Cart with a prescription step",
+      "dDone": "Design delivered",
+      "cDone": "Copy delivered",
+      "fDone": "Components ready",
+      "aReview": "Review the whole page",
+      "qaFound": "Here are the issues I found",
+      "rTag": "The prescription tag is unreadable",
+      "dPick": "Taking the system's amber",
+      "dFixTag": "Contrast 7:1",
+      "rPromo": "Offer on a prescription medicine",
+      "cFixPromo": "Removed: art. 100 forbids it",
+      "rUnit": "The unit price is wrong",
+      "fFixUnit": "3,990 / 30 = 133",
+      "rTracker": "Tracking card covers the headline",
+      "fFixTracker": "Tracking back in its column",
+      "aRecheck": "One last pass, please",
+      "qaOk": "All green and compliant."
+    },
+    "flags": {
+      "tagContrast": "Prescription tag without contrast",
+      "promoRx": "Offer on a prescription medicine",
+      "unitPrice": "Unit price miscalculated",
+      "trackerOverlap": "Tracking card over the headline"
+    }
+  }
+}

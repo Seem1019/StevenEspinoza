@@ -45,5 +45,7 @@ export default defineConfig({
     { provider: fontProviders.fontsource(), name: 'Hanken Grotesk', cssVariable: '--font-tesela', weights: [400], styles: ['normal'], subsets: latin, display: 'swap', fallbacks: ['system-ui', 'sans-serif'] },
     { provider: fontProviders.fontsource(), name: 'Space Grotesk', cssVariable: '--font-tesela-brand', weights: [500], styles: ['normal'], subsets: latin, display: 'swap', fallbacks: ['system-ui', 'sans-serif'] },
     { provider: fontProviders.fontsource(), name: 'Space Mono', cssVariable: '--font-tesela-mono', weights: [400], styles: ['normal'], subsets: latin, display: 'swap', fallbacks: ['ui-monospace', 'monospace'] },
+    // Demo: Matico (pharmacy). High-legibility family; static 400/700 so the page preloads only the h1 weight.
+    { provider: fontProviders.fontsource(), name: 'Atkinson Hyperlegible Next', cssVariable: '--font-matico', weights: [400, 700], styles: ['normal'], subsets: latin, display: 'swap', fallbacks: ['system-ui', 'sans-serif'] },
   ],
 });

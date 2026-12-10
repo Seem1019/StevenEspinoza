@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "name": "Matico",
+    "title": "Matico · Farmacia online con receta validada, bioequivalentes y despacho en Chile",
+    "tagline": "Farmacia online chilena que vende como tienda moderna y cumple como farmacia.",
+    "description": "Matico es una farmacia online ficticia para Chile: cada medicamento muestra su condición de venta, el carro pide la receta antes de pagar y un químico farmacéutico la valida, con alternativas bioequivalentes y precio por unidad. Sigue el Reglamento de Farmacias para la venta electrónica, la Ley de Fármacos, la Ley del Consumidor y la protección de datos de salud.",
+    "features": [
+      "Receta adjunta y validada por un Q.F. antes del despacho",
+      "Bioequivalentes y precio por unidad en cada ficha",
+      "Venta directa, receta simple, retenida y cheque bien separadas",
+      "Despacho por comuna, cadena de frío y retiro en farmacia"
+    ]
+  },
+  "strip": {
+    "label": "Información de la farmacia",
+    "auth": "Farmacia autorizada para venta online (ejemplo)",
+    "dt": "Director técnico: Q.F. Paula Rivas Araya",
+    "hours": "Atención farmacéutica de 8:00 a 22:00",
+    "large": "Texto grande",
+    "how": "Cómo cumplimos la norma"
+  },
+  "header": {
+    "home": "Matico farmacia, inicio",
+    "word": "farmacia",
+    "searchLabel": "Buscar productos",
+    "searchPlaceholder": "Nombre, principio activo o síntoma",
+    "searchSubmit": "Buscar",
+    "rx": "Subir receta",
+    "cart": "Carro",
+    "cartCount": "{n} productos en el carro",
+    "catsLabel": "Categorías"
+  },
+  "cats": ["Medicamentos", "Dermocosmética", "Cuidado personal", "Bebé y mamá", "Vitaminas y suplementos", "Primeros auxilios", "Salud en casa"],
+  "conds": {
+    "vd": "Venta directa",
+    "r": "Receta simple",
+    "rr": "Receta retenida",
+    "rch": "Receta cheque"
+  },
+  "hero": {
+    "eyebrow": "Farmacia online · Región Metropolitana y todo Chile",
+    "title": "Tus remedios, con la receta validada y en tu puerta hoy",
+    "sub": "Lo de venta directa lo compras al tiro. Para el resto, sube tu receta: un químico farmacéutico la revisa antes de despachar.",
+    "ctaRx": "Subir mi receta",
+    "ctaShop": "Ver productos",
+    "trust": ["Químico farmacéutico en línea de 8:00 a 22:00", "Alternativa bioequivalente en cada ficha", "Precio por unidad, con IVA incluido"]
+  },
+  "tracker": {
+    "label": "Ejemplo de seguimiento de un pedido",
+    "order": "Pedido MT-48213",
+    "sample": "Ejemplo",
+    "steps": ["Receta recibida", "Validada por Q.F.", "En camino"],
+    "eta": "Llega hoy entre 18:30 y 19:30",
+    "lines": [
+      { "n": "Losartán 50 mg", "d": "30 comprimidos · Lab. Llaima", "tag": "Bioequivalente", "price": 3990 },
+      { "n": "Protector solar fluido FPS 50+", "d": "Tubo de 50 ml · Nalca Derm", "tag": "", "price": 11990 }
+    ],
+    "saving": "Elegiste el bioequivalente: ahorras $11.000",
+    "courier": "Repartidor a 12 minutos",
+    "sealed": "Bolsa sellada · entrega con firma"
+  },
+  "law": {
+    "title": "Comprar remedios online, con todas las de la ley",
+    "sub": "La norma chilena no es letra chica: es parte de cómo funciona la tienda.",
+    "open": "Ver qué dice la norma",
+    "items": [
+      { "id": "receta", "title": "Receta validada por un Q.F.", "text": "El carro pide la receta antes de pagar y un químico farmacéutico la revisa antes de despachar." },
+      { "id": "bioeq", "title": "Bioequivalentes a la vista", "text": "Principio activo primero y las alternativas con el mismo efecto, ordenadas por precio." },
+      { "id": "precios", "title": "Precio por unidad e IVA incluido", "text": "Precio final y precio por comprimido o por 100 ml. Sin ofertas en medicamentos con receta." },
+      { "id": "despacho", "title": "Despacho que cuida el remedio", "text": "Bolsa sellada, entrega con firma y cadena de frío solo cuando se puede garantizar." },
+      { "id": "datos", "title": "Datos de salud protegidos", "text": "Tu receta se usa solo para tu pedido, con un consentimiento aparte y explícito." },
+      { "id": "consumidor", "title": "Compra protegida", "text": "Total y plazo antes de pagar, confirmación por escrito y derecho a retracto." }
+    ]
+  },
+  "norma": {
+    "title": "Cómo cumplimos la norma",
+    "close": "Cerrar",
+    "tabsLabel": "Temas",
+    "lawLabel": "Qué exige la norma",
+    "storeLabel": "Cómo lo resuelve esta tienda",
+    "refsLabel": "Normas",
+    "disclaimer": "Resumen orientativo de la normativa chilena vigente a diciembre de 2026 para esta demo. No es asesoría legal: una farmacia real lo revisa con su director técnico y su asesoría legal.",
+    "topics": {
+      "receta": {
+        "tab": "Receta",
+        "title": "Receta validada antes de despachar",
+        "law": [
+          "Las farmacias pueden vender medicamentos por internet con autorización del ISP, según el Reglamento de Farmacias (DS 466 de 1984), modificado por el DS 58 de 2020.",
+          "Venta directa: sin receta. Receta simple: hay que comunicarla a la farmacia (electrónica o digitalizada) antes de la entrega. Receta retenida: la farmacia se queda con la receta, y si es electrónica se valida en el sistema del Minsal antes de entregar.",
+          "Los medicamentos con receta cheque no se pueden vender por medios electrónicos."
+        ],
+        "store": [
+          "Cada medicamento muestra su condición de venta con color y texto.",
+          "El carro pide la receta antes del pago y un químico farmacéutico la valida antes de preparar el pedido. Si no corresponde, anulamos esa línea y devolvemos el dinero.",
+          "Receta retenida en papel: el repartidor retiene el original al entregar. Receta cheque: se muestra el precio, pero se compra solo en la farmacia."
+        ],
+        "refs": ["DS 466/1984, Reglamento de Farmacias (Título VI bis)", "DS 58/2020, Minsal", "Código Sanitario, art. 100"]
+      },
+      "bioeq": {
+        "tab": "Bioequivalentes",
+        "title": "Alternativa bioequivalente en cada ficha",
+        "law": [
+          "La Ley de Fármacos (Ley 20.724, de 2014) promueve los medicamentos bioequivalentes: mismo principio activo, dosis y forma, con equivalencia comprobada ante el ISP.",
+          "Las recetas indican el principio activo por su denominación común internacional (DCI), y la farmacia que vende online debe ofrecer la alternativa bioequivalente, mantener el petitorio mínimo y permitir la compra fraccionada."
+        ],
+        "store": [
+          "La ficha muestra primero el principio activo y después el laboratorio.",
+          "Debajo listamos las alternativas con el mismo principio activo y dosis, ordenadas por precio y con el sello Bioequivalente.",
+          "En el carro te sugerimos la alternativa más económica. Cambiarla es opcional y el Q.F. la confirma con tu receta."
+        ],
+        "refs": ["Ley 20.724 (Ley de Fármacos)", "DS 466/1984, Título VI bis"]
+      },
+      "precios": {
+        "tab": "Precios",
+        "title": "Precio claro: por unidad y con IVA",
+        "law": [
+          "Las farmacias deben informar el precio de cada producto de forma clara, oportuna y comprobable.",
+          "El precio por unidad de medida se expresa por comprimido o dosis, y en líquidos por cada 100 ml. Las farmacias que venden online informan además sus precios, ofertas y descuentos al Minsal.",
+          "Solo se puede hacer publicidad de medicamentos de venta directa."
+        ],
+        "store": [
+          "Precio final con IVA en cada tarjeta y, debajo, el precio por unidad.",
+          "Lista de precios completa, descargable en CSV desde el pie de página.",
+          "Ofertas solo en productos que no son medicamentos con receta: nunca destacamos ni rebajamos un medicamento con receta."
+        ],
+        "refs": ["Ley 20.724 (Ley de Fármacos)", "Código Sanitario, art. 100", "DS 466/1984, Título VI bis"]
+      },
+      "despacho": {
+        "tab": "Despacho",
+        "title": "Despacho que cuida el medicamento",
+        "law": [
+          "El despacho puede ser propio o de terceros, pero la responsabilidad sanitaria sigue siendo de la farmacia.",
+          "El director técnico, químico farmacéutico, vela por que el envío conserve la estabilidad y la calidad del medicamento. Con los medicamentos fraccionados va su folleto de información al paciente."
+        ],
+        "store": [
+          "Bolsa sellada e identificada por pedido. Entregamos al titular o a un adulto, con firma.",
+          "Cadena de frío (por ejemplo, insulinas): solo despacho el mismo día en la Región Metropolitana, en caja refrigerada, o retiro en farmacia.",
+          "Costo y plazo exactos por comuna antes de pagar."
+        ],
+        "refs": ["DS 466/1984, Título VI bis", "DS 58/2020, Minsal"]
+      },
+      "datos": {
+        "tab": "Datos de salud",
+        "title": "Tus datos de salud, protegidos",
+        "law": [
+          "Una receta revela tu estado de salud: es un dato sensible. Hoy rige la Ley 19.628, que solo permite tratarlo con tu autorización o cuando la ley lo permite.",
+          "La Ley 21.719 la reemplaza con más derechos (acceso, rectificación, supresión, oposición, portabilidad y bloqueo) y una Agencia de Protección de Datos. La Ley 21.855 postergó su entrada en vigencia al 15 de octubre de 2027."
+        ],
+        "store": [
+          "Consentimiento aparte, explícito y sin casilla marcada para usar tu receta.",
+          "La receta se usa solo para validar y despachar tu pedido, nunca para publicidad.",
+          "Sin cookies de seguimiento. En esta demo ningún dato sale de tu navegador."
+        ],
+        "refs": ["Ley 19.628", "Ley 21.719", "Ley 21.855"]
+      },
+      "consumidor": {
+        "tab": "Consumidor",
+        "title": "Compra protegida de principio a fin",
+        "law": [
+          "Antes de pagar hay que informar el precio total, con el despacho incluido, y el plazo de entrega.",
+          "Después de la compra se envía una confirmación por escrito. En las compras a distancia hay derecho a retracto dentro de 10 días desde la recepción, además de la garantía legal si el producto falla."
+        ],
+        "store": [
+          "Resumen con total, IVA, despacho y plazo justo antes del botón de pago.",
+          "Confirmación por correo con la boleta electrónica.",
+          "Retracto en productos sellados y sin uso. Por seguridad sanitaria no recibimos de vuelta medicamentos abiertos ni de cadena de frío. Datos del proveedor y canal de reclamos en el pie."
+        ],
+        "refs": ["Ley 19.496 de Protección de los Derechos de los Consumidores", "Ley 21.398 (Pro Consumidor)", "Reglamento de Comercio Electrónico"]
+      }
+    }
+  },
+  "offers": {
+    "title": "Ofertas de la semana",
+    "note": "Solo en productos que no son medicamentos con receta (Código Sanitario, art. 100). Precios de ejemplo.",
+    "off": "-{n}%"
+  },
+  "catalog": {
+    "title": "Todos los productos",
+    "sample": "Catálogo, laboratorios y precios de ejemplo.",
+    "results": "{n} productos",
+    "all": "Todo",
+    "chipsLabel": "Filtrar por categoría",
+    "sort": "Ordenar",
+    "sorts": { "rel": "Relevancia", "low": "Menor precio", "high": "Mayor precio", "unit": "Menor precio por unidad", "az": "Nombre A–Z" },
+    "filters": "Filtros",
+    "empty": "No encontramos productos con esos filtros.",
+    "clear": "Limpiar filtros",
+    "searching": "Resultados para «{q}»",
+    "loading": "Cargando más productos…",
+    "end": "Llegaste al final del catálogo."
+  },
+  "filters": {
+    "title": "Filtros",
+    "close": "Cerrar filtros",
+    "category": "Categoría",
+    "cond": "Condición de venta",
+    "condAny": "Todas",
+    "condNone": "No es medicamento",
+    "bioeq": "Solo bioequivalentes",
+    "price": "Precio máximo",
+    "priceAny": "Sin límite",
+    "priceUpTo": "Hasta {v}",
+    "apply": "Ver {n} productos",
+    "clear": "Limpiar"
+  },
+  "card": {
+    "add": "Agregar",
+    "added": "Agregado",
+    "addLabel": "Agregar {name} al carro",
+    "needsRx": "Pide receta al pagar",
+    "storeOnly": "Solo en farmacia",
+    "view": "Ver detalle de {name}",
+    "before": "Normal {v}",
+    "bioeq": "Bioequivalente",
+    "cold": "Cadena de frío",
+    "per": "{v} por {u}"
+  },
+  "units": {
+    "tab": "comprimido",
+    "cap": "cápsula",
+    "ml": "100 ml",
+    "g": "100 g",
+    "u": "unidad",
+    "dose": "dosis",
+    "sachet": "sobre"
+  },
+  "product": {
+    "close": "Cerrar ficha",
+    "dci": "Principio activo",
+    "presentation": "Presentación",
+    "maker": "Laboratorio",
+    "brand": "Marca",
+    "reg": "Registro ISP",
+    "regFake": "ficticio",
+    "cond": "Condición de venta",
+    "condText": {
+      "vd": "Puedes comprarlo sin receta.",
+      "r": "Al pagar te pedimos la receta (electrónica o foto). Un Q.F. la valida antes de despachar.",
+      "rr": "Receta retenida: si es electrónica la validamos en línea; si es de papel, el repartidor retiene el original al entregar.",
+      "rch": "Por ley no se vende por internet. Puedes comprarlo en nuestras farmacias presentando la receta cheque."
+    },
+    "notMed": "No es un medicamento: no necesita receta.",
+    "sampleCond": "Condición de venta y registro de ejemplo. En una farmacia real salen del registro sanitario de cada producto.",
+    "alts": "Mismo principio activo y dosis",
+    "altsNote": "Bioequivalente: el ISP comprobó que tiene el mismo efecto que el medicamento de referencia.",
+    "current": "Estás viendo este",
+    "save": "Ahorras {amount}",
+    "see": "Ver",
+    "leaflet": "Folleto de información al paciente",
+    "leafletText": "Lee el folleto antes de usar el medicamento: indica para qué sirve, cómo tomarlo, contraindicaciones y efectos adversos. Ante cualquier duda, consulta a tu médico o a nuestro químico farmacéutico.",
+    "cold": "Requiere cadena de frío: solo despacho el mismo día en la Región Metropolitana o retiro en farmacia.",
+    "qty": "Cantidad",
+    "less": "Quitar uno",
+    "more": "Agregar uno",
+    "add": "Agregar al carro",
+    "added": "Agregado al carro",
+    "goCart": "Ir al carro",
+    "unitPrice": "Precio por unidad",
+    "iva": "IVA incluido",
+    "askQf": "Preguntar a un Q.F."
+  },
+  "rx": {
+    "title": "Sube tu receta",
+    "sub": "Un químico farmacéutico la revisa y te arma el pedido con lo que indica.",
+    "modeLabel": "¿Qué receta tienes?",
+    "electronic": "Receta electrónica",
+    "electronicHint": "Folio y RUT del paciente",
+    "paper": "Receta en papel",
+    "paperHint": "Foto o PDF legible",
+    "folio": "Folio de la receta",
+    "folioHint": "Entre 6 y 12 dígitos",
+    "rut": "RUT del paciente",
+    "file": "Foto o PDF de la receta",
+    "fileNote": "En esta demo el archivo no sale de tu navegador.",
+    "consent": "Autorizo a Matico a usar esta receta y mis datos de salud solo para validar y despachar mi pedido.",
+    "send": "Enviar a validación",
+    "validating": "Un químico farmacéutico está revisando tu receta…",
+    "validated": "Receta validada",
+    "simulated": "Simulación",
+    "validatedText": "Encontramos estos medicamentos en tu receta. Te sugerimos el bioequivalente más económico:",
+    "addAll": "Agregar al carro",
+    "added": "Agregados al carro",
+    "goCart": "Ir al carro",
+    "retained": "Si es receta retenida en papel, el repartidor retendrá el original al entregar.",
+    "close": "Cerrar",
+    "errors": {
+      "folio": "Ingresa el folio: entre 6 y 12 dígitos.",
+      "rut": "Revisa el RUT: el dígito verificador no coincide.",
+      "file": "Adjunta una foto o un PDF de la receta.",
+      "consent": "Necesitamos tu autorización para revisar la receta."
+    }
+  },
+  "cart": {
+    "title": "Tu carro",
+    "close": "Cerrar carro",
+    "back": "Volver",
+    "empty": "Tu carro está vacío.",
+    "emptyCta": "Ver productos",
+    "subtotal": "Subtotal",
+    "savings": "Ahorro en ofertas",
+    "shipping": "Despacho",
+    "shipLater": "En el siguiente paso",
+    "free": "Gratis",
+    "total": "Total",
+    "iva": "Incluye IVA (19 %): {amount}",
+    "less": "Quitar uno de {name}",
+    "more": "Agregar uno de {name}",
+    "remove": "Eliminar {name}",
+    "needsRx": "Requiere {cond}",
+    "swap": "Bioequivalente de {maker}: {amount} menos",
+    "swapBtn": "Cambiar",
+    "swapped": "Cambiado al bioequivalente: ahorras {amount}",
+    "freeShip": "Te faltan {amount} para despacho gratis en la RM",
+    "freeShipOk": "Tienes despacho gratis en la Región Metropolitana",
+    "continue": "Continuar",
+    "steps": ["Carro", "Receta", "Despacho", "Datos y pago", "Listo"],
+    "stepsLabel": "Pasos de la compra"
+  },
+  "checkout": {
+    "rxTitle": "Receta para tu pedido",
+    "rxSub": "Estos productos piden receta. Un Q.F. la valida antes de preparar el pedido.",
+    "rxAttached": "Receta adjunta: {what}",
+    "rxElectronic": "electrónica, folio {folio}",
+    "rxPaper": "foto o PDF «{file}»",
+    "rxAdd": "Adjuntar receta",
+    "rxChange": "Cambiar receta",
+    "rxNone": "Aún no adjuntas una receta.",
+    "rxDeclare": "Declaro que la receta está vigente y corresponde al paciente.",
+    "rxRetained": "Tu pedido tiene medicamentos de receta retenida: si la receta es de papel, el repartidor retendrá el original al entregar.",
+    "rxBlocked": "Adjunta la receta y marca la declaración para continuar.",
+    "shipTitle": "¿Cómo lo recibes?",
+    "home": "Despacho a domicilio",
+    "homeHint": "Según comuna",
+    "pickup": "Retiro en farmacia",
+    "pickupHint": "Gratis · listo en 2 horas",
+    "comuna": "Comuna",
+    "comunas": ["Providencia", "Ñuñoa", "Santiago Centro", "Las Condes", "Vitacura", "Macul", "La Florida", "Maipú", "Puente Alto", "Otra región"],
+    "window": "Franja de entrega",
+    "windows": ["Hoy, de 18:00 a 21:00", "Mañana, de 9:00 a 13:00", "Mañana, de 15:00 a 19:00"],
+    "regionWindow": "De 48 a 72 horas hábiles",
+    "store": "Farmacia",
+    "stores": ["Matico Providencia · Av. Ejemplo 1234", "Matico Ñuñoa · Calle Muestra 567", "Matico Maipú · Pasaje Demo 89"],
+    "cold": "Tu pedido tiene productos de cadena de frío: solo despacho hoy en la Región Metropolitana o retiro en farmacia.",
+    "coldBlocked": "Elige una comuna de la RM con entrega hoy, o retiro en farmacia.",
+    "dataTitle": "Tus datos",
+    "name": "Nombre y apellido",
+    "rut": "RUT",
+    "rutHint": "Para la boleta y la validación de la receta",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "address": "Dirección de entrega",
+    "payTitle": "Medio de pago",
+    "methods": { "card": "Tarjeta de débito o crédito", "transfer": "Transferencia bancaria" },
+    "terms": "Acepto los términos y condiciones y la política de retracto.",
+    "health": "Autorizo el uso de mi receta y datos de salud solo para validar y despachar este pedido.",
+    "marketing": "Quiero recibir ofertas por correo (opcional, nunca de medicamentos con receta).",
+    "readTerms": "Ver condiciones",
+    "summary": "Resumen antes de pagar",
+    "eta": "Entrega",
+    "pay": "Pagar {amount}",
+    "paying": "Procesando el pago…",
+    "next": "Continuar",
+    "note": "Pago simulado: no se cobra nada y ningún dato sale de tu navegador.",
+    "errors": {
+      "name": "Escribe tu nombre y apellido.",
+      "rut": "Revisa el RUT: el dígito verificador no coincide.",
+      "email": "Revisa el correo.",
+      "phone": "Escribe un teléfono de 9 dígitos.",
+      "address": "Escribe la dirección de entrega.",
+      "terms": "Debes aceptar los términos.",
+      "health": "Sin esta autorización no podemos validar tu receta."
+    },
+    "doneTitle": "Pedido recibido",
+    "doneOrder": "Pedido {id}",
+    "doneSteps": ["Un Q.F. valida tu receta (unos 15 minutos)", "Preparamos tu pedido en bolsa sellada", "Entrega: {eta}"],
+    "doneStepsNoRx": ["Pago confirmado", "Preparamos tu pedido en bolsa sellada", "Entrega: {eta}"],
+    "doneMail": "Te enviamos la confirmación y la boleta electrónica a {email} (simulado).",
+    "doneRetracto": "Tienes 10 días desde que lo recibes para retractarte de productos sellados.",
+    "doneRetained": "Ten a mano la receta original: el repartidor la retendrá.",
+    "doneCta": "Seguir comprando"
+  },
+  "qf": {
+    "title": "Habla con un químico farmacéutico",
+    "sub": "Orientación gratuita sobre cómo tomar un medicamento, interacciones o bioequivalentes.",
+    "who": "Q.F. de turno: Paula Rivas Araya (persona ficticia)",
+    "topic": "¿Sobre qué es tu consulta?",
+    "topics": ["Cómo tomar un medicamento", "Interacciones", "Bioequivalentes", "Mi pedido o mi receta"],
+    "message": "Tu consulta",
+    "contact": "Teléfono o correo para responderte",
+    "send": "Enviar consulta",
+    "sent": "Consulta enviada (simulación). Un Q.F. te contacta en unos 10 minutos.",
+    "note": "La orientación farmacéutica no reemplaza la consulta médica. En una emergencia llama al 131.",
+    "close": "Cerrar",
+    "errors": { "message": "Cuéntanos tu consulta.", "contact": "Déjanos un teléfono o correo." }
+  },
+  "pharm": {
+    "title": "¿Dudas con un medicamento?",
+    "text": "Un químico farmacéutico te orienta por chat o teléfono, todos los días de 8:00 a 22:00, sin costo.",
+    "cta": "Hablar con un Q.F.",
+    "points": ["Cómo y cuándo tomarlo", "Interacciones con lo que ya tomas", "Si te conviene un bioequivalente"]
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      { "q": "¿Puedo comprar antibióticos por internet?", "a": "Sí, con receta. Los antibióticos son de receta retenida: si tu receta es electrónica la validamos antes del despacho; si es de papel, el repartidor retiene el original al entregarte el pedido." },
+      { "q": "¿Por qué no puedo comprar algunos medicamentos aquí?", "a": "Los de receta cheque (algunos estupefacientes y psicotrópicos) no se pueden vender por medios electrónicos. Te mostramos su precio, pero se compran solo en la farmacia, con la receta cheque." },
+      { "q": "¿Qué significa bioequivalente?", "a": "Que el ISP comprobó que tiene el mismo efecto que el medicamento de referencia: mismo principio activo, dosis y forma. Suele costar bastante menos. Si tu receta lo permite, puedes elegirlo y el Q.F. lo confirma." },
+      { "q": "¿Cuándo llega mi pedido?", "a": "En la Región Metropolitana, el mismo día si compras antes de las 14:00. A regiones, de 48 a 72 horas hábiles. Antes de pagar ves el costo y el plazo exactos para tu comuna." },
+      { "q": "¿Puedo devolver un producto?", "a": "Tienes 10 días desde que lo recibes para retractarte, si el producto está sellado y sin uso. Por seguridad sanitaria no recibimos de vuelta medicamentos abiertos ni de cadena de frío. Si algo llega dañado o equivocado, lo reponemos sin costo." },
+      { "q": "¿Qué hacen con mi receta y mis datos?", "a": "Tu receta es un dato de salud: solo la usamos, con tu autorización expresa, para validar y despachar tu pedido, y la guardamos el tiempo que exige la norma. Nunca la usamos para publicidad." }
+    ]
+  },
+  "final": {
+    "title": "¿Tienes una farmacia? Te construyo la tuya así.",
+    "text": "Rápida en el teléfono, clara con la receta y con la norma resuelta desde el diseño.",
+    "cta": "Hablemos"
+  },
+  "footer": {
+    "label": "Pie de página de Matico",
+    "legalTitle": "Datos del proveedor",
+    "legal": [
+      "Farmacia Matico SpA · RUT 76.543.210-K",
+      "Av. Ejemplo 1234, Providencia, Santiago",
+      "Director técnico: Q.F. Paula Rivas Araya",
+      "Autorización sanitaria: Res. Ex. N.° 0000/2026, SEREMI de Salud RM",
+      "Autorización ISP para venta electrónica: N.° 0000/2026"
+    ],
+    "fictional": "Todos estos datos son ficticios.",
+    "helpTitle": "Ayuda y legal",
+    "help": { "consumidor": "Términos, retracto y reclamos", "datos": "Privacidad y datos de salud", "despacho": "Despacho y cadena de frío", "receta": "Cómo funciona la receta" },
+    "prices": "Lista de precios (CSV)",
+    "hoursTitle": "Atención",
+    "hours": ["Atención farmacéutica: todos los días, de 8:00 a 22:00", "contacto@matico.example", "+56 2 2000 0000"],
+    "notice": "Los medicamentos son productos de uso delicado: lee el folleto de información al paciente y, ante cualquier duda, consulta a tu médico o químico farmacéutico. Precios con IVA incluido, válidos solo para compras en este sitio. Imágenes referenciales.",
+    "made": "Matico es una demo ficticia de Steven Espinoza: marca, laboratorios, registros, autorizaciones, personas y precios son inventados."
+  },
+  "toast": {
+    "region": "Avisos",
+    "added": "{name} agregado al carro",
+    "rxAdded": "Productos de tu receta agregados al carro",
+    "large": "Texto grande activado",
+    "normal": "Texto normal"
+  },
+  "csv": {
+    "header": ["id", "producto", "presentacion", "laboratorio_o_marca", "categoria", "condicion_de_venta", "bioequivalente", "precio_clp_iva_incluido", "precio_normal_clp", "precio_por_unidad_clp", "unidad"],
+    "yes": "si",
+    "no": "no",
+    "none": "no es medicamento"
+  },
+  "makers": ["Lab. Llaima", "Lab. Tolhuaca", "Lab. Licancabur", "Lab. Antuco", "Lab. Puyehue", "Matico", "Nalca Derm", "Pudú Bebé", "Lenga Vital", "Alerce Salud"],
+  "items": {
+    "paracetamol500": { "n": "Paracetamol 500 mg", "p": "16 comprimidos", "s": "dolor fiebre cabeza" },
+    "ibuprofeno400": { "n": "Ibuprofeno 400 mg", "p": "20 comprimidos recubiertos", "s": "dolor fiebre inflamacion" },
+    "loratadina10": { "n": "Loratadina 10 mg", "p": "30 comprimidos", "s": "alergia rinitis estornudos" },
+    "cetirizina10": { "n": "Cetirizina 10 mg", "p": "30 comprimidos recubiertos", "s": "alergia picazon" },
+    "aas100": { "n": "Ácido acetilsalicílico 100 mg", "p": "30 comprimidos" },
+    "sro": { "n": "Sales de rehidratación oral", "p": "4 sobres", "s": "diarrea deshidratacion" },
+    "clotrimazol": { "n": "Clotrimazol crema 1 %", "p": "Tubo de 20 g", "s": "hongos pie" },
+    "ibuprofenoSusp": { "n": "Ibuprofeno suspensión 100 mg/5 ml", "p": "Frasco de 100 ml", "s": "fiebre dolor niños" },
+    "losartan50": { "n": "Losartán 50 mg", "p": "30 comprimidos recubiertos" },
+    "metformina850": { "n": "Metformina 850 mg", "p": "30 comprimidos" },
+    "atorvastatina20": { "n": "Atorvastatina 20 mg", "p": "30 comprimidos recubiertos" },
+    "levotiroxina100": { "n": "Levotiroxina 100 mcg", "p": "50 comprimidos" },
+    "amlodipino5": { "n": "Amlodipino 5 mg", "p": "30 comprimidos" },
+    "omeprazol20": { "n": "Omeprazol 20 mg", "p": "30 cápsulas" },
+    "salbutamol": { "n": "Salbutamol 100 mcg/dosis, inhalador", "p": "200 dosis" },
+    "insulinaNph": { "n": "Insulina humana NPH 100 UI/ml", "p": "Frasco ampolla de 10 ml" },
+    "amoxicilina500": { "n": "Amoxicilina 500 mg", "p": "21 cápsulas" },
+    "azitromicina500": { "n": "Azitromicina 500 mg", "p": "3 comprimidos recubiertos" },
+    "sertralina50": { "n": "Sertralina 50 mg", "p": "30 comprimidos recubiertos" },
+    "metilfenidato10": { "n": "Metilfenidato 10 mg", "p": "30 comprimidos" },
+    "solarFluid": { "n": "Protector solar fluido FPS 50+", "p": "Tubo de 50 ml", "s": "sol" },
+    "solarKids": { "n": "Protector solar niños en spray FPS 50+", "p": "Spray de 200 ml", "s": "sol niños" },
+    "hidratante": { "n": "Crema hidratante piel seca", "p": "Pote de 200 ml", "s": "piel seca" },
+    "limpiador": { "n": "Gel limpiador facial piel grasa", "p": "Frasco de 150 ml", "s": "acne grasa" },
+    "serumC": { "n": "Sérum facial vitamina C 10 %", "p": "Gotario de 30 ml", "s": "manchas" },
+    "micelar": { "n": "Agua micelar piel sensible", "p": "Frasco de 400 ml", "s": "desmaquillante" },
+    "balsamo": { "n": "Bálsamo labial reparador", "p": "Barra de 4 g", "s": "labios" },
+    "pastaDental": { "n": "Pasta dental con flúor 1.450 ppm", "p": "Tubo de 90 g", "s": "dientes caries" },
+    "enjuague": { "n": "Enjuague bucal sin alcohol", "p": "Frasco de 500 ml", "s": "aliento" },
+    "shampooAnticaspa": { "n": "Shampoo anticaspa", "p": "Frasco de 300 ml", "s": "caspa" },
+    "desodorante": { "n": "Desodorante en spray sin alcohol", "p": "Spray de 150 ml" },
+    "cepillo": { "n": "Cepillo dental suave", "p": "Pack de 2 unidades", "s": "dientes" },
+    "hilo": { "n": "Hilo dental con cera", "p": "Rollo de 50 m", "s": "dientes" },
+    "panalesM": { "n": "Pañales etapa 3 (M)", "p": "48 unidades", "s": "bebe" },
+    "panalesG": { "n": "Pañales etapa 4 (G)", "p": "44 unidades", "s": "bebe" },
+    "toallitas": { "n": "Toallitas húmedas sin perfume", "p": "80 unidades", "s": "bebe" },
+    "cremaZinc": { "n": "Crema para coceduras con óxido de zinc", "p": "Tubo de 100 g", "s": "bebe coceduras" },
+    "shampooBebe": { "n": "Shampoo bebé sin lágrimas", "p": "Frasco de 400 ml", "s": "bebe" },
+    "vitD3": { "n": "Vitamina D3 1.000 UI", "p": "60 cápsulas blandas", "s": "vitamina" },
+    "magnesio": { "n": "Magnesio + vitamina B6", "p": "60 comprimidos", "s": "calambres cansancio" },
+    "omega3": { "n": "Omega 3 1.000 mg", "p": "90 cápsulas blandas" },
+    "multivit": { "n": "Multivitamínico adulto", "p": "30 comprimidos", "s": "vitaminas" },
+    "vitC": { "n": "Vitamina C 1 g efervescente", "p": "20 tabletas", "s": "defensas" },
+    "probiotico": { "n": "Probiótico 10 cepas", "p": "30 cápsulas", "s": "digestion" },
+    "alcoholGel": { "n": "Alcohol gel 70 %", "p": "Frasco de 250 ml", "s": "manos" },
+    "apositos": { "n": "Apósitos adhesivos surtidos", "p": "Caja de 40 unidades", "s": "heridas" },
+    "gasa": { "n": "Gasa estéril 10 × 10 cm", "p": "10 sobres", "s": "heridas" },
+    "venda": { "n": "Venda elástica 10 cm", "p": "1 unidad", "s": "esguince" },
+    "mascarillas": { "n": "Mascarillas desechables de 3 pliegues", "p": "Caja de 50 unidades" },
+    "tensiometro": { "n": "Tensiómetro digital de brazo", "p": "1 unidad", "s": "presion" },
+    "termometro": { "n": "Termómetro digital flexible", "p": "1 unidad", "s": "fiebre" },
+    "oximetro": { "n": "Oxímetro de pulso", "p": "1 unidad", "s": "oxigeno saturacion" },
+    "pastillero": { "n": "Pastillero semanal de 4 tomas", "p": "1 unidad" }
+  },
+  "showcase": {
+    "say": {
+      "aDesign": "Marca, header y etiquetas de receta",
+      "aCopy": "Titular, norma y fichas",
+      "aFrontend": "Catálogo, carro y seguimiento",
+      "aQa": "Reviso cuando terminen",
+      "dPalette": "Pizarra, cobre y colores por receta",
+      "dTags": "Un color y un texto por condición",
+      "cHero": "Remedios con receta validada",
+      "cLaw": "Seis normas, seis tarjetas",
+      "cMeet": "¿Me dejas la ficha de oferta?",
+      "dMeet": "Toda tuya, voy al carro",
+      "fGrid": "Catálogo en cuatro columnas",
+      "fTracker": "Pedido de ejemplo en camino",
+      "fCart": "Carro con paso de receta",
+      "dDone": "Diseño entregado",
+      "cDone": "Textos entregados",
+      "fDone": "Componentes listos",
+      "aReview": "Revisa la página completa",
+      "qaFound": "Te paso los fallos que encontré",
+      "rTag": "La etiqueta de receta no se lee",
+      "dPick": "Tomo el ámbar del sistema",
+      "dFixTag": "Contraste 7:1",
+      "rPromo": "Hay oferta en un medicamento con receta",
+      "cFixPromo": "Fuera: el art. 100 no lo permite",
+      "rUnit": "El precio por unidad está mal",
+      "fFixUnit": "3.990 / 30 = 133",
+      "rTracker": "El seguimiento tapa el titular",
+      "fFixTracker": "Seguimiento en su columna",
+      "aRecheck": "Última pasada, por favor",
+      "qaOk": "Todo en verde y en norma."
+    },
+    "flags": {
+      "tagContrast": "Etiqueta de receta sin contraste",
+      "promoRx": "Oferta en medicamento con receta",
+      "unitPrice": "Precio por unidad mal calculado",
+      "trackerOverlap": "Seguimiento sobre el titular"
+    }
+  }
+}
